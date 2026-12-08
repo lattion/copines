@@ -1,0 +1,2039 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>Bon anniversaire Mathilde ❤️ — Cap sur Lucerne</title>
+
+  <!-- Google Fonts : Playfair Display & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Canvas Confetti -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Playfair Display"', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            roseLight: '#fff0f5',
+            roseSoft: '#ffe4ec',
+            roseBlush: '#fbcfe8',
+            roseDeep: '#be185d',
+            roseDark: '#9d174d',
+            roseVivid: '#e11d48',
+            sunOrange: '#f97316',
+            sunLight: '#fb923c',
+            sunDeep: '#ea580c',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --rose-light: #fff0f5;
+      --rose-soft: #ffe4ec;
+      --rose-blush: #fbcfe8;
+      --rose-deep: #be185d;
+      --rose-dark: #9d174d;
+      --rose-vivid: #e11d48;
+      --orange-main: #f97316;
+      --orange-light: #fb923c;
+      --orange-deep: #ea580c;
+    }
+
+    * {
+      -webkit-tap-highlight-color: transparent;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      min-height: 100dvh;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: #4a0d29;
+      background-color: #fff0f5;
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(251, 207, 232, 0.75) 0%, transparent 45%),
+        radial-gradient(circle at 88% 18%, rgba(251, 146, 60, 0.22) 0%, transparent 42%),
+        radial-gradient(circle at 50% 92%, rgba(255, 228, 236, 0.9) 0%, transparent 55%),
+        linear-gradient(180deg, #fff0f5 0%, #ffe4ec 50%, #fff7ed 100%);
+      overflow-x: hidden;
+      padding-top: env(safe-area-inset-top);
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+
+    /* Empêcher le zoom automatique iOS sur les champs texte */
+    input[type="text"], textarea {
+      font-size: 16px !important;
+    }
+
+    /* Cartes & Surfaces Vitre Lumineuse */
+    .luxe-card {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1.5px solid rgba(251, 207, 232, 0.95);
+      box-shadow: 0 14px 32px -10px rgba(190, 24, 93, 0.14);
+    }
+
+    .selectable-card {
+      background: rgba(255, 255, 255, 0.88);
+      border: 1.5px solid #fbcfe8;
+      box-shadow: 0 6px 18px -6px rgba(190, 24, 93, 0.1);
+      transition: all 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+      min-height: 48px;
+    }
+
+    .selectable-card:active {
+      transform: scale(0.98);
+    }
+
+    .selectable-card.selected {
+      background: linear-gradient(135deg, #fff0f5 0%, #fff7ed 100%);
+      border: 2px solid #e11d48;
+      box-shadow: 0 10px 24px -6px rgba(225, 29, 72, 0.26), 0 0 0 3px rgba(249, 115, 22, 0.15);
+    }
+
+    /* Dégradés Signatures Rose Foncé + Orange Solaire */
+    .title-gradient {
+      background: linear-gradient(135deg, #9d174d 0%, #e11d48 52%, #f97316 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #be185d 0%, #e11d48 52%, #f97316 100%);
+      color: #ffffff;
+      font-weight: 700;
+      min-height: 52px;
+      box-shadow: 0 12px 26px -6px rgba(225, 29, 72, 0.42);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      box-shadow: 0 16px 32px -6px rgba(249, 115, 22, 0.48);
+    }
+
+    .btn-primary:active:not(:disabled) {
+      transform: scale(0.97);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .btn-secondary {
+      background: #ffffff;
+      color: #be185d;
+      border: 1.5px solid #fbcfe8;
+      font-weight: 600;
+      min-height: 48px;
+      transition: all 0.2s ease;
+    }
+
+    .btn-secondary:active {
+      transform: scale(0.97);
+      background: #fff0f5;
+    }
+
+    /* Transitions d'écrans */
+    .screen {
+      display: none;
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 0.42s ease, transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .screen.active {
+      display: flex;
+    }
+
+    .screen.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Cadre Photo Polaroid */
+    .polaroid-frame {
+      background: #ffffff;
+      padding: 10px 10px 16px 10px;
+      border-radius: 20px;
+      border: 1.5px solid #fbcfe8;
+      box-shadow: 0 16px 34px -10px rgba(157, 23, 77, 0.2);
+      transform: rotate(-1.5deg);
+      transition: transform 0.3s ease;
+    }
+
+    .polaroid-frame:hover {
+      transform: rotate(0deg) scale(1.01);
+    }
+
+    /* Animations Boîte Cadeau */
+    @keyframes giftFloat {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-8px) rotate(1deg); }
+    }
+
+    @keyframes giftShake {
+      0% { transform: rotate(0deg) scale(1.04); }
+      20% { transform: rotate(-8deg) scale(1.13); }
+      40% { transform: rotate(8deg) scale(1.16); }
+      60% { transform: rotate(-6deg) scale(1.12); }
+      80% { transform: rotate(6deg) scale(1.09); }
+      100% { transform: rotate(0deg) scale(1.04); }
+    }
+
+    @keyframes lidFly {
+      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(-150px) rotate(-24deg) scale(1.18); opacity: 0; }
+    }
+
+    @keyframes boxPop {
+      0% { transform: scale(1); opacity: 1; }
+      45% { transform: scale(1.22); opacity: 0.95; }
+      100% { transform: scale(1.38); opacity: 0; }
+    }
+
+    .gift-idle {
+      animation: giftFloat 3.2s ease-in-out infinite;
+    }
+
+    .gift-shaking {
+      animation: giftShake 0.4s cubic-bezier(.36,.07,.19,.97) both;
+    }
+
+    .gift-opened .gift-lid {
+      animation: lidFly 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .gift-opened .gift-body {
+      animation: boxPop 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Étincelles au tapotement */
+    .tap-spark {
+      position: fixed;
+      pointer-events: none;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #ffffff 0%, #fb923c 55%, #e11d48 100%);
+      box-shadow: 0 0 10px rgba(249, 115, 22, 0.8);
+      z-index: 60;
+      animation: sparkBurst 0.65s ease-out forwards;
+    }
+
+    @keyframes sparkBurst {
+      0% { transform: translate(0, 0) scale(1); opacity: 1; }
+      100% { transform: translate(var(--tx), var(--ty)) scale(0); opacity: 0; }
+    }
+
+    /* ===================================================================== */
+    /* ANIMATIONS SCÈNE TRANSPORT (VOITURES, TRAIN CFF, RANDONNEUR)          */
+    /* ===================================================================== */
+    @keyframes roadScroll {
+      0% { stroke-dashoffset: 0; }
+      100% { stroke-dashoffset: -64; }
+    }
+
+    @keyframes sceneryScrollSlow {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-240px); }
+    }
+
+    @keyframes sceneryScrollFast {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-320px); }
+    }
+
+    @keyframes wheelSpin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    @keyframes carBounce {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-2.2px); }
+    }
+
+    @keyframes trainGlide {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-1.2px); }
+    }
+
+    @keyframes hikerWalk {
+      0%, 100% { transform: translateY(0px) rotate(-2deg); }
+      50% { transform: translateY(-5px) rotate(3deg); }
+    }
+
+    .animate-road {
+      animation: roadScroll 0.65s linear infinite;
+    }
+
+    .animate-trees {
+      animation: sceneryScrollFast 3.2s linear infinite;
+    }
+
+    .animate-mountains {
+      animation: sceneryScrollSlow 11s linear infinite;
+    }
+
+    .animate-wheel {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: wheelSpin 0.45s linear infinite;
+    }
+
+    .animate-car-body {
+      animation: carBounce 0.55s ease-in-out infinite;
+    }
+
+    .animate-train-body {
+      animation: trainGlide 0.8s ease-in-out infinite;
+    }
+
+    .animate-hiker {
+      transform-box: fill-box;
+      transform-origin: bottom center;
+      animation: hikerWalk 0.6s ease-in-out infinite;
+    }
+
+    /* Marqueur pulsant sur la mini-carte de Lucerne */
+    @keyframes mapPulse {
+      0% { transform: scale(0.9); opacity: 0.85; }
+      70% { transform: scale(1.9); opacity: 0; }
+      100% { transform: scale(1.9); opacity: 0; }
+    }
+
+    .map-pin-pulse {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: mapPulse 1.8s infinite;
+    }
+
+    /* Pass VIP Souvenir */
+    .vip-pass {
+      background: linear-gradient(155deg, #ffffff 0%, #fff0f5 55%, #fff7ed 100%);
+      border: 2px solid #f43f5e;
+      box-shadow: 0 22px 45px -12px rgba(190, 24, 93, 0.25);
+      position: relative;
+    }
+
+    .pass-notch-left, .pass-notch-right {
+      position: absolute;
+      width: 24px;
+      height: 24px;
+      background: #ffe4ec;
+      border-radius: 50%;
+      top: 68%;
+      transform: translateY(-50%);
+      border: 2px solid #f43f5e;
+      z-index: 10;
+    }
+    .pass-notch-left { left: -14px; border-left-color: transparent; }
+    .pass-notch-right { right: -14px; border-right-color: transparent; }
+  </style>
+</head>
+<body class="antialiased selection:bg-roseDeep selection:text-white">
+
+  <!-- Canevas Pétales & Étincelles Flottantes -->
+  <canvas id="bg-particles" class="fixed inset-0 pointer-events-none z-0"></canvas>
+
+  <!-- En-tête fixe avec barre de progression -->
+  <header class="fixed top-0 left-0 right-0 z-40 px-4 pt-3 pb-2.5 bg-white/85 backdrop-blur-md border-b border-roseBlush/80" style="padding-top: max(0.75rem, env(safe-area-inset-top));">
+    <div class="max-w-lg mx-auto flex items-center justify-between gap-3">
+      <button id="btn-header-back" type="button" onclick="prevScreen()" class="hidden w-10 h-10 rounded-full bg-roseLight border border-roseBlush text-roseDeep flex items-center justify-center active:scale-90 transition shrink-0" aria-label="Étape précédente">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
+        </svg>
+      </button>
+
+      <div class="flex-1">
+        <div class="flex justify-between items-center text-[11px] font-bold uppercase tracking-wider text-roseDeep mb-1">
+          <span id="step-counter-text">Étape 1 sur 6</span>
+          <span class="text-sunOrange">Spécial Mathilde ❤️</span>
+        </div>
+        <div class="h-2 w-full bg-roseSoft rounded-full overflow-hidden">
+          <div id="top-progress-bar" class="h-full bg-gradient-to-r from-roseDeep via-roseVivid to-sunOrange rounded-full transition-all duration-500" style="width: 16.66%;"></div>
+        </div>
+      </div>
+
+      <button id="btn-sound" type="button" aria-label="Activer ou couper le son" class="w-10 h-10 rounded-full bg-roseLight border border-roseBlush text-roseDeep flex items-center justify-center active:scale-90 transition shrink-0">
+        <svg id="sound-on-svg" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5z"></path>
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14"></path>
+        </svg>
+        <svg id="sound-off-svg" class="w-4 h-4 hidden text-roseDeep/45" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5z"></path>
+          <line x1="23" y1="9" x2="17" y2="15"></line>
+          <line x1="17" y1="9" x2="23" y2="15"></line>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Conteneur Principal -->
+  <main class="relative z-10 max-w-lg mx-auto px-4 pt-20 pb-10 min-h-[100dvh] flex flex-col justify-center">
+
+    <!-- ===================================================================== -->
+    <!-- ÉCRAN 1 : ACCUEIL & BOÎTE CADEAU INTERACTIVE (8 TAPOTEMENTS)          -->
+    <!-- ===================================================================== -->
+    <section id="screen-1" class="screen active visible flex-col items-center text-center my-auto">
+      <div class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-white border border-roseBlush text-xs font-bold text-roseDeep shadow-sm mb-3">
+        <span>🎂 Surprise d'Anniversaire</span>
+      </div>
+
+      <h1 class="font-serif text-3xl sm:text-4xl font-extrabold leading-tight title-gradient mb-2">
+        Bon anniversaire Mathilde ❤️
+      </h1>
+      <p class="text-sm sm:text-base text-roseDark/85 max-w-sm mb-4 font-medium">
+        Une escapade rien que pour toi se cache dans ce paquet... Tapote-le pour l'ouvrir !
+      </p>
+
+      <!-- Cadre Photo Polaroid #1 (img/photo1.jpg) -->
+      <div class="polaroid-frame w-44 sm:w-48 mb-4 relative">
+        <div class="relative w-full h-36 sm:h-40 rounded-xl overflow-hidden bg-gradient-to-br from-roseSoft via-roseBlush/60 to-orange-100 flex items-center justify-center">
+          <img id="img-photo-1" src="img/photo1.jpg" alt="Mathilde et Matéo" class="w-full h-full object-cover"
+               onerror="this.classList.add('hidden'); document.getElementById('fallback-photo-1').classList.remove('hidden');" />
+          <div id="fallback-photo-1" class="hidden flex-col items-center justify-center p-3 text-center">
+            <div class="w-10 h-10 rounded-full bg-white/90 text-roseVivid flex items-center justify-center text-xl shadow-sm mb-1.5">💑</div>
+            <span class="text-[11px] font-bold text-roseDeep leading-tight">Notre photo #1</span>
+            <span class="text-[9px] text-roseDark/70 mt-0.5">img/photo1.jpg</span>
+          </div>
+        </div>
+        <div class="pt-2 text-xs font-serif italic font-semibold text-roseDeep">
+          Nous deux ✨
+        </div>
+      </div>
+
+      <!-- Boîte Cadeau Interactive + Jauge Circulaire -->
+      <div class="relative w-56 h-56 sm:w-60 sm:h-60 flex items-center justify-center select-none">
+        <svg class="absolute inset-0 w-full h-full -rotate-90 pointer-events-none" viewBox="0 0 240 240">
+          <circle cx="120" cy="120" r="106" stroke="rgba(251, 207, 232, 0.7)" stroke-width="7" fill="none" />
+          <circle id="gift-ring" cx="120" cy="120" r="106" stroke="url(#roseOrangeGrad)" stroke-width="7" stroke-linecap="round" fill="none"
+            stroke-dasharray="666.02" stroke-dashoffset="666.02" style="transition: stroke-dashoffset 0.25s ease-out;" />
+          <defs>
+            <linearGradient id="roseOrangeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#be185d" />
+              <stop offset="50%" stop-color="#e11d48" />
+              <stop offset="100%" stop-color="#f97316" />
+            </linearGradient>
+          </defs>
+        </svg>
+
+        <div id="gift-glow" class="absolute w-36 h-36 rounded-full bg-sunOrange/20 blur-xl transition-all duration-300"></div>
+
+        <button id="btn-gift-tap" type="button" aria-label="Tapoter le cadeau" class="relative z-10 w-40 h-40 cursor-pointer focus:outline-none gift-idle flex items-center justify-center">
+          <svg id="gift-box-svg" viewBox="0 0 200 200" class="w-full h-full drop-shadow-[0_16px_22px_rgba(190,24,93,0.32)] overflow-visible">
+            <defs>
+              <linearGradient id="pinkBoxGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#f43f5e" />
+                <stop offset="55%" stop-color="#be185d" />
+                <stop offset="100%" stop-color="#9d174d" />
+              </linearGradient>
+              <linearGradient id="pinkLidGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#fb7185" />
+                <stop offset="100%" stop-color="#be185d" />
+              </linearGradient>
+              <linearGradient id="orangeRibbonGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#ffedd5" />
+                <stop offset="35%" stop-color="#fb923c" />
+                <stop offset="100%" stop-color="#ea580c" />
+              </linearGradient>
+            </defs>
+
+            <!-- Corps de la boîte -->
+            <g class="gift-body">
+              <rect x="34" y="84" width="132" height="92" rx="14" fill="url(#pinkBoxGrad)" stroke="#ffffff" stroke-width="2" />
+              <rect x="34" y="84" width="132" height="10" fill="rgba(157, 23, 77, 0.35)" />
+              <!-- Ruban Orange & Blanc -->
+              <rect x="85" y="84" width="30" height="92" fill="url(#orangeRibbonGrad)" />
+              <rect x="97" y="84" width="6" height="92" fill="#ffffff" opacity="0.85" />
+              <rect x="34" y="120" width="132" height="22" fill="url(#orangeRibbonGrad)" />
+              <rect x="34" y="129" width="132" height="4" fill="#ffffff" opacity="0.85" />
+            </g>
+
+            <!-- Couvercle + Nœud -->
+            <g class="gift-lid">
+              <rect x="26" y="60" width="148" height="28" rx="9" fill="url(#pinkLidGrad)" stroke="#ffffff" stroke-width="2" />
+              <rect x="85" y="60" width="30" height="28" fill="url(#orangeRibbonGrad)" />
+              <rect x="97" y="60" width="6" height="28" fill="#ffffff" opacity="0.85" />
+              <!-- Boucles du nœud -->
+              <path d="M98 60 C64 22, 30 42, 68 60 Z" fill="url(#orangeRibbonGrad)" stroke="#ffffff" stroke-width="1.5" />
+              <path d="M102 60 C136 22, 170 42, 132 60 Z" fill="url(#orangeRibbonGrad)" stroke="#ffffff" stroke-width="1.5" />
+              <rect x="88" y="47" width="24" height="16" rx="7" fill="#ffffff" stroke="#f97316" stroke-width="2" />
+            </g>
+          </svg>
+        </button>
+      </div>
+
+      <div id="gift-status-label" class="mt-2 text-sm font-bold text-roseDeep">
+        Tapote le cadeau (<span id="tap-count">0</span> / 8) 🎁
+      </div>
+
+      <button id="btn-unlock-dest" type="button" onclick="goToScreen(2)" class="hidden btn-primary w-full max-w-xs mt-4 py-3.5 px-6 rounded-2xl text-base items-center justify-center gap-2">
+        <span>Découvrir ma destination ✨</span>
+      </button>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- ÉCRAN 2 : DESTINATION LUCERNE, DURÉE, MOIS & DÉPART VIP               -->
+    <!-- ===================================================================== -->
+    <section id="screen-2" class="screen flex-col">
+      <!-- Bannière Révélation Lucerne + Photo Panoramique -->
+      <div class="luxe-card rounded-3xl p-4 sm:p-5 text-center mb-5 relative overflow-hidden">
+        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-roseSoft text-roseDeep text-xs font-extrabold uppercase tracking-wider mb-2">
+          <span>🇨🇭 Destination Révélée</span>
+        </div>
+        <h2 class="font-serif text-3xl sm:text-4xl font-extrabold title-gradient">
+          Cap sur LUCERNE ! ✨
+        </h2>
+
+        <!-- Photo Panoramique de Lucerne (Kapellbrücke & Lac) -->
+        <div class="relative w-full h-44 sm:h-48 rounded-2xl overflow-hidden my-3 border border-roseBlush shadow-md bg-gradient-to-br from-roseSoft via-orange-100 to-roseBlush flex items-center justify-center">
+          <img
+            src="https://commons.wikimedia.org/wiki/Special:FilePath/Luzern_Kapellbruecke.jpg?width=1200"
+            alt="Lucerne, Kapellbrücke et Lac des Quatre-Cantons"
+            class="w-full h-full object-cover"
+            onerror="this.classList.add('hidden'); document.getElementById('fallback-lucerne-hero').classList.remove('hidden');"
+          />
+          <div id="fallback-lucerne-hero" class="hidden flex-col items-center justify-center p-4 text-center">
+            <span class="text-3xl mb-1">🇨🇭🏔️</span>
+            <span class="font-serif font-bold text-base text-roseDeep">Lucerne & Lac des Quatre-Cantons</span>
+          </div>
+          <div class="absolute bottom-2.5 left-2.5 right-2.5 flex items-center justify-between pointer-events-none">
+            <span class="px-3 py-1 rounded-full bg-white/90 backdrop-blur-md text-roseDeep text-[11px] font-extrabold shadow-sm">
+              📍 Lucerne • Lac des Quatre-Cantons
+            </span>
+          </div>
+        </div>
+
+        <p class="text-xs sm:text-sm text-roseDark/80 font-medium">
+          Lac scintillant, sommets alpins, spa & moments à deux : c'est toi qui décides de tout !
+        </p>
+      </div>
+
+      <!-- 1. Nombre de jours -->
+      <div class="luxe-card rounded-3xl p-4 sm:p-5 mb-4">
+        <label class="block text-xs font-extrabold uppercase tracking-wider text-roseDeep mb-3">
+          1. Combien de jours veux-tu partir ? 🗓️
+        </label>
+        <div class="grid grid-cols-4 gap-2" id="days-grid">
+          <button type="button" class="day-btn selectable-card rounded-2xl py-3 px-2 text-center font-bold text-sm text-roseDark" data-days="2 jours">2 jours</button>
+          <button type="button" class="day-btn selectable-card rounded-2xl py-3 px-2 text-center font-bold text-sm text-roseDark" data-days="3 jours">3 jours</button>
+          <button type="button" class="day-btn selectable-card selected rounded-2xl py-3 px-2 text-center font-bold text-sm text-roseDeep" data-days="4 jours">4 jours ✨</button>
+          <button type="button" class="day-btn selectable-card rounded-2xl py-3 px-2 text-center font-bold text-sm text-roseDark" data-days="5 jours">5 jours</button>
+        </div>
+      </div>
+
+      <!-- 2. Mois du séjour -->
+      <div class="luxe-card rounded-3xl p-4 sm:p-5 mb-4">
+        <label class="block text-xs font-extrabold uppercase tracking-wider text-roseDeep mb-3">
+          2. En quel mois préfères-tu y aller ? 🌸☀️🍂❄️
+        </label>
+        <div class="grid grid-cols-3 gap-2" id="months-grid">
+          <button type="button" class="month-btn selectable-card rounded-xl py-2.5 px-2 text-xs font-bold text-roseDark" data-month="Janvier ❄️">Janvier ❄️</button>
+          <button type="button" class="month-btn selectable-card rounded-xl py-2.5 px-2 text-xs font-bold text-roseDark" data-month="Février ❄️">Février ❄️</button>
+          <button type="button" class="month-btn selectable-card rounded-xl py-2.5 px-2 text-xs font-bold text-roseDark" data-month="Mars 🌸">Mars 🌸</button>
+          <button type="button" class="month-btn selectable-card rounded-xl py-2.5 px-2 text-xs font-bold text-roseDark" data-month="Avril 🌸">Avril 🌸</button>
+          <button type="button" class="month-btn selectable-card selected rounded-xl py-2.5 px-2 text-xs font-bold text-roseDeep" data-month="Mai 🌸">Mai 🌸</button>
+          <button type="button" class="month-btn selectable-card rounded-xl py-2.5 px-2 text-xs font-bold text-roseDark" data-month="Juin ☀️">Juin ☀️</button>
+          <button type="button" class="month-btn selectable-card rounded-xl py-2.5 px-2 text-xs font-bold text-roseDark" data-month="Juillet ☀️">Juillet ☀️</button>
+          <button type="button" class="month-btn selectable-card rounded-xl py-2.5 px-2 text-xs font-bold text-roseDark" data-month="Août ☀️">Août ☀️</button>
+          <button type="button" class="month-btn selectable-card rounded-xl py-2.5 px-2 text-xs font-bold text-roseDark" data-month="Septembre 🍂">Septembre 🍂</button>
+          <button type="button" class="month-btn selectable-card rounded-xl py-2.5 px-2 text-xs font-bold text-roseDark" data-month="Octobre 🍂">Octobre 🍂</button>
+          <button type="button" class="month-btn selectable-card rounded-xl py-2.5 px-2 text-xs font-bold text-roseDark" data-month="Novembre 🍂">Novembre 🍂</button>
+          <button type="button" class="month-btn selectable-card rounded-xl py-2.5 px-2 text-xs font-bold text-roseDark" data-month="Décembre 🎄">Décembre 🎄</button>
+        </div>
+      </div>
+
+      <!-- 3. Point de départ -->
+      <div class="luxe-card rounded-3xl p-4 sm:p-5 mb-4">
+        <label class="block text-xs font-extrabold uppercase tracking-wider text-roseDeep mb-3">
+          3. D'où souhaitez-vous partir ? 📍
+        </label>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5" id="departure-grid">
+          <button type="button" class="dep-btn selectable-card selected rounded-2xl p-3.5 text-left flex items-center justify-between" data-departure="Saint-Pierre-de-Clages">
+            <div>
+              <div class="font-bold text-sm text-roseDeep">Saint-Pierre-de-Clages</div>
+              <div class="text-[11px] text-roseDark/70">Départ Valais</div>
+            </div>
+            <span class="text-lg">🏡</span>
+          </button>
+          <button type="button" class="dep-btn selectable-card rounded-2xl p-3.5 text-left flex items-center justify-between" data-departure="Martigny">
+            <div>
+              <div class="font-bold text-sm text-roseDark">Martigny</div>
+              <div class="text-[11px] text-roseDark/70">Départ Valais</div>
+            </div>
+            <span class="text-lg">🏔️</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 4. Option Chauffeur VIP Matéo -->
+      <div class="luxe-card rounded-3xl p-4 sm:p-5 mb-6">
+        <label class="block text-xs font-extrabold uppercase tracking-wider text-roseDeep mb-3">
+          4. Souhaitez-vous que Matéo vienne vous chercher chez vous ? 🚘✨
+        </label>
+        <div class="space-y-2.5" id="vip-pickup-grid">
+          <button type="button" class="vip-btn selectable-card selected w-full rounded-2xl p-3.5 text-left flex items-center justify-between gap-2" data-vip="Oui, service chauffeur VIP à la porte ❤️">
+            <span class="font-bold text-sm text-roseDeep">Oui, service chauffeur VIP à la porte ❤️</span>
+            <span class="w-6 h-6 rounded-full bg-roseVivid text-white flex items-center justify-center text-xs font-bold shrink-0">✓</span>
+          </button>
+          <button type="button" class="vip-btn selectable-card w-full rounded-2xl p-3.5 text-left flex items-center justify-between gap-2" data-vip="Non, rendez-vous au point de départ">
+            <span class="font-semibold text-sm text-roseDark">Non, rendez-vous au point de départ</span>
+            <span class="w-6 h-6 rounded-full border border-roseBlush text-transparent flex items-center justify-center text-xs shrink-0">✓</span>
+          </button>
+        </div>
+      </div>
+
+      <button type="button" onclick="goToScreen(3)" class="btn-primary w-full py-4 px-6 rounded-2xl text-base flex items-center justify-center gap-2">
+        <span>Choisir notre moyen de transport →</span>
+      </button>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- ÉCRAN 3 : CHOIX DU TRANSPORT & ANIMATIONS VÉHICULES SUR-MESURE        -->
+    <!-- ===================================================================== -->
+    <section id="screen-3" class="screen flex-col">
+      <div class="text-center mb-4">
+        <span class="text-xs font-extrabold uppercase tracking-widest text-sunOrange">En route !</span>
+        <h2 class="font-serif text-2xl sm:text-3xl font-extrabold text-roseDark mt-0.5">
+          Comment voyageons-nous ?
+        </h2>
+        <p class="text-xs text-roseDark/75 mt-1">Sélectionne ton bolide (ou tes chaussures) pour voir le trajet en direct</p>
+      </div>
+
+      <!-- Scène Animée en Direct -->
+      <div class="luxe-card rounded-3xl overflow-hidden mb-4 border-2 border-roseBlush">
+        <!-- Bandeau Trajet Dynamique -->
+        <div class="px-4 py-2.5 bg-gradient-to-r from-roseDeep via-roseVivid to-sunOrange text-white flex items-center justify-between text-xs font-bold">
+          <span id="route-banner-text">Saint-Pierre-de-Clages ➔ Lucerne</span>
+          <span id="vehicle-badge-text" class="px-2.5 py-0.5 rounded-full bg-white/20 backdrop-blur-sm">Skoda Fabia Mk4</span>
+        </div>
+
+        <!-- Scène SVG Interactive -->
+        <div class="relative h-48 sm:h-52 w-full bg-gradient-to-b from-roseLight via-orange-50 to-roseSoft overflow-hidden">
+          <svg viewBox="0 0 360 180" class="w-full h-full">
+            <!-- Soleil Solaire -->
+            <circle cx="305" cy="36" r="22" fill="#fb923c" opacity="0.35" />
+            <circle cx="305" cy="36" r="14" fill="#f97316" opacity="0.75" />
+
+            <!-- Montagnes Suisses en Parallaxe -->
+            <g class="animate-mountains">
+              <path d="M-40 135 L20 65 L75 118 L140 48 L205 115 L265 58 L330 120 L395 55 L460 125 L520 60 L600 135 Z" fill="#fbcfe8" opacity="0.75" />
+              <!-- Sommets enneigés -->
+              <path d="M140 48 L122 68 L134 65 L142 73 L152 64 L158 68 Z" fill="#ffffff" />
+              <path d="M265 58 L249 76 L260 73 L267 80 L276 72 L281 76 Z" fill="#ffffff" />
+              <path d="M395 55 L378 75 L390 71 L397 79 L407 70 L413 74 Z" fill="#ffffff" />
+            </g>
+
+            <!-- Sapins & Panneau LUZERN qui défilent -->
+            <g class="animate-trees">
+              <!-- Sapin 1 -->
+              <polygon points="60,132 72,96 84,132" fill="#be185d" opacity="0.35" />
+              <polygon points="63,115 72,88 81,115" fill="#be185d" opacity="0.45" />
+              <!-- Sapin 2 -->
+              <polygon points="190,132 204,92 218,132" fill="#f97316" opacity="0.35" />
+              <!-- Panneau Directionnel LUZERN -->
+              <rect x="285" y="96" width="4" height="36" fill="#9d174d" />
+              <rect x="258" y="84" width="58" height="16" rx="4" fill="#ffffff" stroke="#be185d" stroke-width="1.5" />
+              <text x="287" y="95" text-anchor="middle" fill="#be185d" font-size="8.5" font-weight="800">LUZERN ➔</text>
+              <!-- Sapin 3 (boucle) -->
+              <polygon points="390,132 402,96 414,132" fill="#be185d" opacity="0.35" />
+              <polygon points="520,132 534,92 548,132" fill="#f97316" opacity="0.35" />
+            </g>
+
+            <!-- ========================================================= -->
+            <!-- SOL & INFRASTRUCTURE (ROUTE OU RAILS CFF)                 -->
+            <!-- ========================================================= -->
+            <g id="ground-road">
+              <rect x="0" y="132" width="360" height="48" fill="#4a1d34" />
+              <rect x="0" y="132" width="360" height="4" fill="#fb923c" />
+              <line x1="0" y1="155" x2="360" y2="155" stroke="#ffffff" stroke-width="3" stroke-dasharray="18 14" class="animate-road" />
+            </g>
+
+            <g id="ground-rails" class="hidden">
+              <!-- Caténaire CFF en haut -->
+              <line x1="0" y1="52" x2="360" y2="52" stroke="#9d174d" stroke-width="1.5" opacity="0.6" />
+              <line x1="80" y1="52" x2="80" y2="134" stroke="#9d174d" stroke-width="2" opacity="0.35" />
+              <line x1="280" y1="52" x2="280" y2="134" stroke="#9d174d" stroke-width="2" opacity="0.35" />
+              <!-- Ballast & Rails -->
+              <rect x="0" y="134" width="360" height="46" fill="#6b2146" />
+              <line x1="0" y1="136" x2="360" y2="136" stroke="#e2e8f0" stroke-width="3.5" />
+              <line x1="0" y1="143" x2="360" y2="143" stroke="#fbcfe8" stroke-width="2" stroke-dasharray="10 10" class="animate-road" />
+            </g>
+
+            <!-- ========================================================= -->
+            <!-- 1. SKODA FABIA MK4 (GRISE GRAPHITE & TOIT NOIR 2025)       -->
+            <!-- ========================================================= -->
+            <g id="anim-skoda" class="animate-car-body">
+              <!-- Faisceau Phare LED -->
+              <polygon points="262,115 345,104 345,131 262,123" fill="url(#headlightBeam)" />
+              <defs>
+                <linearGradient id="headlightBeam" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#fff7ed" stop-opacity="0.85" />
+                  <stop offset="100%" stop-color="#fb923c" stop-opacity="0" />
+                </linearGradient>
+              </defs>
+              <!-- Ombre sous voiture -->
+              <ellipse cx="175" cy="133" rx="88" ry="6" fill="rgba(0,0,0,0.35)" />
+              <!-- Carrosserie Gris Graphite Métallisé -->
+              <path d="M88 125 L92 104 L118 82 L202 82 L236 102 L264 109 L266 125 Z" fill="#475569" stroke="#1e293b" stroke-width="1.5" />
+              <!-- Toit & Montants Noirs (Bi-ton 2025) -->
+              <path d="M116 83 L203 83 L222 97 L106 97 Z" fill="#0f172a" />
+              <!-- Vitres teintées -->
+              <path d="M121 86 L157 86 L157 101 L109 101 Z" fill="#cbd5e1" />
+              <path d="M163 86 L199 86 L216 101 L163 101 Z" fill="#cbd5e1" />
+              <!-- Rétroviseur Noir -->
+              <rect x="206" y="99" width="9" height="6" rx="2" fill="#0f172a" />
+              <!-- Calandre Noire Skoda & Phare LED cristal -->
+              <path d="M254 110 L265 112 L264 121 L252 119 Z" fill="#ffffff" />
+              <rect x="258" y="114" width="8" height="9" rx="2" fill="#0f172a" />
+              <!-- Bas de caisse Noir Sport -->
+              <rect x="94" y="123" width="166" height="4" rx="2" fill="#0f172a" />
+              <!-- Roue Arrière -->
+              <g class="animate-wheel">
+                <circle cx="122" cy="126" r="14" fill="#0f172a" stroke="#334155" stroke-width="2" />
+                <circle cx="122" cy="126" r="8" fill="#94a3b8" />
+                <line x1="122" y1="118" x2="122" y2="134" stroke="#0f172a" stroke-width="2" />
+                <line x1="114" y1="126" x2="130" y2="126" stroke="#0f172a" stroke-width="2" />
+              </g>
+              <!-- Roue Avant -->
+              <g class="animate-wheel">
+                <circle cx="228" cy="126" r="14" fill="#0f172a" stroke="#334155" stroke-width="2" />
+                <circle cx="228" cy="126" r="8" fill="#94a3b8" />
+                <line x1="228" y1="118" x2="228" y2="134" stroke="#0f172a" stroke-width="2" />
+                <line x1="220" y1="126" x2="236" y2="126" stroke="#0f172a" stroke-width="2" />
+              </g>
+            </g>
+
+            <!-- ========================================================= -->
+            <!-- 2. VW POLO R-LINE (NOIRE DEEP BLACK 2022)                 -->
+            <!-- ========================================================= -->
+            <g id="anim-polo" class="hidden animate-car-body">
+              <polygon points="262,115 345,104 345,131 262,123" fill="url(#headlightBeam)" />
+              <ellipse cx="175" cy="133" rx="88" ry="6" fill="rgba(0,0,0,0.4)" />
+              <!-- Carrosserie Noir Profond -->
+              <path d="M88 125 L93 102 L120 81 L200 81 L234 102 L264 109 L266 125 Z" fill="#111827" stroke="#374151" stroke-width="1.5" />
+              <!-- Vitres Sport -->
+              <path d="M122 85 L157 85 L157 101 L110 101 Z" fill="#64748b" />
+              <path d="M163 85 L197 85 L215 101 L163 101 Z" fill="#64748b" />
+              <!-- Accent Chrome / R-Line sur l'aile -->
+              <rect x="206" y="106" width="12" height="3" rx="1" fill="#e2e8f0" />
+              <!-- Signature LED VW + Lame R-Line -->
+              <path d="M251 111 L265 112 L264 119 L250 118 Z" fill="#ffffff" />
+              <line x1="242" y1="119" x2="265" y2="119" stroke="#f97316" stroke-width="1.5" />
+              <!-- Roues Alliage R-Line -->
+              <g class="animate-wheel">
+                <circle cx="122" cy="126" r="14" fill="#030712" stroke="#4b5563" stroke-width="2" />
+                <circle cx="122" cy="126" r="8.5" fill="#cbd5e1" />
+                <line x1="122" y1="118" x2="122" y2="134" stroke="#111827" stroke-width="2.2" />
+                <line x1="114" y1="126" x2="130" y2="126" stroke="#111827" stroke-width="2.2" />
+              </g>
+              <g class="animate-wheel">
+                <circle cx="228" cy="126" r="14" fill="#030712" stroke="#4b5563" stroke-width="2" />
+                <circle cx="228" cy="126" r="8.5" fill="#cbd5e1" />
+                <line x1="228" y1="118" x2="228" y2="134" stroke="#111827" stroke-width="2.2" />
+                <line x1="220" y1="126" x2="236" y2="126" stroke="#111827" stroke-width="2.2" />
+              </g>
+            </g>
+
+            <!-- ========================================================= -->
+            <!-- 3. TRAIN DES CFF (SBB CFF FFS SUISSE)                     -->
+            <!-- ========================================================= -->
+            <g id="anim-train" class="hidden animate-train-body">
+              <!-- Pantographe relié à la caténaire (y=52) -->
+              <polyline points="115,74 128,62 118,52" fill="none" stroke="#334155" stroke-width="2.2" />
+              <line x1="108" y1="52" x2="128" y2="52" stroke="#e11d48" stroke-width="2.5" />
+              <!-- Wagon / Motrice CFF Blanc, Noir & Nez Rouge -->
+              <path d="M40 74 L272 74 C290 74 304 94 308 126 L40 126 Z" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
+              <!-- Nez Rouge Iconique CFF -->
+              <path d="M262 74 L272 74 C290 74 304 94 308 126 L262 126 Z" fill="#dc2626" />
+              <!-- Bande Noire des Fenêtres + Liseré Rouge CFF -->
+              <rect x="44" y="86" width="218" height="22" rx="4" fill="#1e293b" />
+              <rect x="40" y="114" width="266" height="5" fill="#dc2626" />
+              <!-- Fenêtres lumineuses -->
+              <rect x="54" y="90" width="32" height="14" rx="2" fill="#fff7ed" />
+              <rect x="96" y="90" width="32" height="14" rx="2" fill="#fff7ed" />
+              <rect x="138" y="90" width="32" height="14" rx="2" fill="#fff7ed" />
+              <rect x="180" y="90" width="32" height="14" rx="2" fill="#fff7ed" />
+              <!-- Porte Rouge CFF -->
+              <rect x="224" y="84" width="22" height="38" rx="3" fill="#dc2626" />
+              <rect x="229" y="90" width="12" height="14" rx="2" fill="#fff7ed" />
+              <!-- Pare-brise conducteur & Phare -->
+              <path d="M272 82 L292 98 L272 98 Z" fill="#0f172a" />
+              <circle cx="302" cy="116" r="3.5" fill="#fef08a" />
+              <!-- Bogies & Roues -->
+              <rect x="65" y="126" width="54" height="7" rx="3" fill="#334155" />
+              <rect x="210" y="126" width="54" height="7" rx="3" fill="#334155" />
+              <circle cx="78" cy="132" r="5" fill="#0f172a" />
+              <circle cx="106" cy="132" r="5" fill="#0f172a" />
+              <circle cx="223" cy="132" r="5" fill="#0f172a" />
+              <circle cx="251" cy="132" r="5" fill="#0f172a" />
+            </g>
+
+            <!-- ========================================================= -->
+            <!-- 4. À PIED (DÉFI RANDONNÉE VALAIS -> LUCERNE)              -->
+            <!-- ========================================================= -->
+            <g id="anim-walk" class="hidden">
+              <!-- Bulle kilométrage humoristique -->
+              <rect x="96" y="42" width="168" height="24" rx="12" fill="#ffffff" stroke="#e11d48" stroke-width="1.5" />
+              <text x="180" y="57" text-anchor="middle" fill="#be185d" font-size="10" font-weight="800">~215 km • Courage Mathilde ! 💪</text>
+
+              <!-- Randonneur animé -->
+              <g class="animate-hiker">
+                <!-- Sac à dos orange -->
+                <rect x="158" y="86" width="12" height="22" rx="5" fill="#f97316" />
+                <!-- Tête -->
+                <circle cx="176" cy="78" r="8" fill="#be185d" />
+                <!-- Corps -->
+                <line x1="176" y1="86" x2="176" y2="112" stroke="#be185d" stroke-width="5" stroke-linecap="round" />
+                <!-- Jambes en marche -->
+                <line x1="176" y1="112" x2="166" y2="131" stroke="#9d174d" stroke-width="4.5" stroke-linecap="round" />
+                <line x1="176" y1="112" x2="188" y2="131" stroke="#9d174d" stroke-width="4.5" stroke-linecap="round" />
+                <!-- Bras + Bâton de marche -->
+                <line x1="176" y1="93" x2="191" y2="104" stroke="#be185d" stroke-width="4" stroke-linecap="round" />
+                <line x1="194" y1="92" x2="188" y2="132" stroke="#f97316" stroke-width="2.5" stroke-linecap="round" />
+              </g>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <!-- 4 Cartes de Transport -->
+      <div class="grid grid-cols-2 gap-2.5 mb-5" id="transport-grid">
+        <button type="button" class="trans-btn selectable-card selected rounded-2xl p-3.5 text-left flex flex-col justify-between" data-transport="Skoda Fabia Mk4 (Grise & noire 2025)" data-mode="skoda">
+          <div class="flex items-center justify-between mb-1">
+            <span class="text-xl">🚗</span>
+            <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-slate-800 text-white">2025</span>
+          </div>
+          <div>
+            <div class="font-bold text-sm text-roseDeep leading-tight">Skoda Fabia Mk4</div>
+            <div class="text-[11px] text-roseDark/75 mt-0.5">Grise & noire</div>
+          </div>
+        </button>
+
+        <button type="button" class="trans-btn selectable-card rounded-2xl p-3.5 text-left flex flex-col justify-between" data-transport="VW Polo R-Line (Noire 2022)" data-mode="polo">
+          <div class="flex items-center justify-between mb-1">
+            <span class="text-xl">🖤</span>
+            <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-neutral-900 text-white">2022</span>
+          </div>
+          <div>
+            <div class="font-bold text-sm text-roseDark leading-tight">VW Polo R-Line</div>
+            <div class="text-[11px] text-roseDark/75 mt-0.5">Noire</div>
+          </div>
+        </button>
+
+        <button type="button" class="trans-btn selectable-card rounded-2xl p-3.5 text-left flex flex-col justify-between" data-transport="Train des CFF 🇨🇭" data-mode="train">
+          <div class="flex items-center justify-between mb-1">
+            <span class="text-xl">🚄</span>
+            <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-red-600 text-white">CFF</span>
+          </div>
+          <div>
+            <div class="font-bold text-sm text-roseDark leading-tight">Train des CFF</div>
+            <div class="text-[11px] text-roseDark/75 mt-0.5">Confort panoramique</div>
+          </div>
+        </button>
+
+        <button type="button" class="trans-btn selectable-card rounded-2xl p-3.5 text-left flex flex-col justify-between" data-transport="À pied (Défi aventure !)" data-mode="walk">
+          <div class="flex items-center justify-between mb-1">
+            <span class="text-xl">🥾</span>
+            <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-sunOrange text-white">Défi</span>
+          </div>
+          <div>
+            <div class="font-bold text-sm text-roseDark leading-tight">À pied</div>
+            <div class="text-[11px] text-roseDark/75 mt-0.5">Mode randonnée</div>
+          </div>
+        </button>
+      </div>
+
+      <!-- Cadre Photo Souvenir #2 (img/photo2.jpg) -->
+      <div class="luxe-card rounded-2xl p-3 mb-5 flex items-center gap-3.5">
+        <a href="https://open.spotify.com/playlist/37i9dQZF1EJsN8wsanpADK?si=erqAN-w7SwKeg4KX9x6Xkw" target="_blank" rel="noopener noreferrer" aria-label="Ouvrir notre Blend Spotify"
+           class="relative w-20 h-20 rounded-xl overflow-hidden bg-gradient-to-br from-roseSoft to-orange-100 shrink-0 flex items-center justify-center border border-roseBlush active:scale-95 transition">
+          <img id="img-photo-2" src="img/photo2.jpg" alt="Souvenir de roadtrip" class="w-full h-full object-cover"
+               onerror="this.classList.add('hidden'); document.getElementById('fallback-photo-2').classList.remove('hidden');" />
+          <div id="fallback-photo-2" class="hidden flex-col items-center justify-center text-center p-1">
+            <span class="text-lg">📸</span>
+            <span class="text-[9px] font-bold text-roseDeep">photo2.jpg</span>
+          </div>
+        </a>
+        <div class="flex-1 min-w-0">
+          <div class="text-xs font-extrabold text-roseDeep uppercase tracking-wider">En route ensemble ❤️</div>
+          <p class="text-xs text-roseDark/80 mt-0.5 leading-relaxed">
+            Notre Blend Spotify est prêt, direction les rives du lac des Quatre-Cantons !
+          </p>
+          <a href="https://open.spotify.com/playlist/37i9dQZF1EJsN8wsanpADK?si=erqAN-w7SwKeg4KX9x6Xkw" target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center gap-1.5 mt-2 px-3.5 py-1.5 rounded-full bg-[#1DB954] hover:bg-[#1ed760] text-white text-xs font-extrabold shadow-sm active:scale-95 transition">
+            <span>Découvrir la playlist</span>
+            <span>🎧</span>
+          </a>
+        </div>
+      </div>
+
+      <button type="button" onclick="goToScreen(4)" class="btn-primary w-full py-4 px-6 rounded-2xl text-base flex items-center justify-center gap-2">
+        <span>Choisir notre hôtel avec Spa →</span>
+      </button>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- ÉCRAN 4 : HÔTELS AVEC SPA + MINI-CARTE INTERACTIVE + PRESTATIONS      -->
+    <!-- ===================================================================== -->
+    <section id="screen-4" class="screen flex-col">
+      <div class="text-center mb-4">
+        <span class="text-xs font-extrabold uppercase tracking-widest text-sunOrange">Cocooning & Bien-être</span>
+        <h2 class="font-serif text-2xl sm:text-3xl font-extrabold text-roseDark mt-0.5">
+          Nos hôtels Spa à Lucerne
+        </h2>
+        <p class="text-xs text-roseDark/75 mt-1">Touche un repère sur la carte ou une fiche hôtel ci-dessous</p>
+      </div>
+
+      <!-- Mini-Carte Interactive de Lucerne (SVG) -->
+      <div class="luxe-card rounded-3xl p-3 mb-4">
+        <div class="flex items-center justify-between px-1 mb-2">
+          <span class="text-[11px] font-extrabold uppercase tracking-wider text-roseDeep">🗺️ Plan de Lucerne & Lac</span>
+          <span id="map-selected-badge" class="text-[11px] font-bold text-sunOrange">Sélectionne un hôtel</span>
+        </div>
+
+        <div class="relative w-full h-48 rounded-2xl overflow-hidden bg-[#e0f2fe] border border-roseBlush">
+          <svg viewBox="0 0 360 190" class="w-full h-full">
+            <!-- Collines / Rives -->
+            <rect x="0" y="0" width="360" height="190" fill="#fff5f7" />
+            <!-- Hauteurs Bürgenstock (Sud-Est) -->
+            <path d="M210 190 Q260 125 360 118 L360 190 Z" fill="#ffe4ec" />
+            <text x="305" y="176" text-anchor="middle" fill="#9d174d" font-size="8" font-weight="700" opacity="0.75">Montagne Bürgenstock</text>
+
+            <!-- Lac des Quatre-Cantons (Vierwaldstättersee) -->
+            <path d="M78 96 Q140 72 225 65 L360 55 L360 132 Q250 132 180 148 Q115 150 78 118 Z" fill="#bae6fd" stroke="#7dd3fc" stroke-width="1.5" />
+            <text x="235" y="102" text-anchor="middle" fill="#0369a1" font-size="9" font-weight="700" opacity="0.75">Lac des Quatre-Cantons</text>
+
+            <!-- Rivière Reuss -->
+            <path d="M0 112 Q42 106 80 106" fill="none" stroke="#bae6fd" stroke-width="14" stroke-linecap="round" />
+            <!-- Pont de la Chapelle (Kapellbrücke) -->
+            <line x1="58" y1="96" x2="72" y2="117" stroke="#ea580c" stroke-width="3.5" stroke-linecap="round" />
+            <text x="44" y="88" text-anchor="middle" fill="#ea580c" font-size="7.5" font-weight="800">Kapellbrücke</text>
+
+            <!-- Repères Vieille Ville & Gare -->
+            <text x="82" y="54" text-anchor="middle" fill="#9d174d" font-size="8" font-weight="700" opacity="0.7">Vieille Ville</text>
+            <rect x="76" y="126" width="28" height="12" rx="3" fill="#ffffff" stroke="#be185d" stroke-width="1" />
+            <text x="90" y="135" text-anchor="middle" fill="#be185d" font-size="7" font-weight="800">Gare CFF</text>
+
+            <!-- 5 Marqueurs d'Hôtels Interactifs -->
+            <!-- 1. Grand Hotel National Luzern (Haldenstrasse) -->
+            <g class="map-marker cursor-pointer" data-hotel-id="1" onclick="selectHotelById(1)">
+              <circle class="marker-pulse hidden map-pin-pulse" cx="145" cy="74" r="14" fill="#f97316" />
+              <circle class="marker-circle" cx="145" cy="74" r="11" fill="#be185d" stroke="#ffffff" stroke-width="2" />
+              <text x="145" y="78" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="800">1</text>
+            </g>
+
+            <!-- 2. Hotel Schweizerhof Luzern (Face au lac / Vieille Ville) -->
+            <g class="map-marker cursor-pointer" data-hotel-id="2" onclick="selectHotelById(2)">
+              <circle class="marker-pulse hidden map-pin-pulse" cx="112" cy="82" r="14" fill="#f97316" />
+              <circle class="marker-circle" cx="112" cy="82" r="11" fill="#be185d" stroke="#ffffff" stroke-width="2" />
+              <text x="112" y="86" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="800">2</text>
+            </g>
+
+            <!-- 3. HERMITAGE Lake Lucerne (Seeburg) -->
+            <g class="map-marker cursor-pointer" data-hotel-id="3" onclick="selectHotelById(3)">
+              <circle class="marker-pulse hidden map-pin-pulse" cx="255" cy="60" r="14" fill="#f97316" />
+              <circle class="marker-circle" cx="255" cy="60" r="11" fill="#be185d" stroke="#ffffff" stroke-width="2" />
+              <text x="255" y="64" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="800">3</text>
+            </g>
+
+            <!-- 4. Art Deco Hotel Montana (Sur les hauteurs) -->
+            <g class="map-marker cursor-pointer" data-hotel-id="4" onclick="selectHotelById(4)">
+              <circle class="marker-pulse hidden map-pin-pulse" cx="176" cy="44" r="14" fill="#f97316" />
+              <circle class="marker-circle" cx="176" cy="44" r="11" fill="#be185d" stroke="#ffffff" stroke-width="2" />
+              <text x="176" y="48" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="800">4</text>
+            </g>
+
+            <!-- 5. Bürgenstock Hotel & Alpine Spa -->
+            <g class="map-marker cursor-pointer" data-hotel-id="5" onclick="selectHotelById(5)">
+              <circle class="marker-pulse hidden map-pin-pulse" cx="292" cy="146" r="14" fill="#f97316" />
+              <circle class="marker-circle" cx="292" cy="146" r="11" fill="#be185d" stroke="#ffffff" stroke-width="2" />
+              <text x="292" y="150" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="800">5</text>
+            </g>
+
+            <!-- 6. Autre hôtel (au choix) -->
+            <g class="map-marker cursor-pointer" data-hotel-id="6" onclick="selectHotelById(6)">
+              <circle class="marker-pulse hidden map-pin-pulse" cx="76" cy="70" r="14" fill="#f97316" />
+              <circle class="marker-circle" cx="76" cy="70" r="11" fill="#be185d" stroke="#ffffff" stroke-width="2" />
+              <text x="76" y="74" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="800">6</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Liste des 5 Hôtels avec Spa + Option 6 "Autre hôtel" -->
+      <div class="space-y-3 mb-5" id="hotels-list">
+        <!-- Hôtel 1 -->
+        <div class="hotel-item selectable-card rounded-2xl overflow-hidden cursor-pointer flex flex-col" data-hotel-id="1" data-hotel-name="Grand Hotel National Luzern 5★" onclick="selectHotelById(1)">
+          <div class="relative w-full h-36 bg-gradient-to-r from-roseSoft to-orange-100 overflow-hidden">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Luzern_asv2022-10_Grand_Hotel_National_img2.jpg?width=800" alt="Grand Hotel National Luzern" class="w-full h-full object-cover"
+                 onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');" />
+            <div class="hidden w-full h-full flex items-center justify-center text-roseDeep font-serif font-bold text-sm">🏨 Grand Hotel National Luzern</div>
+            <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-roseDeep text-white text-[11px] font-extrabold shadow">#1 • Bord du lac</span>
+            <span class="hotel-check absolute top-2.5 right-2.5 w-7 h-7 rounded-full bg-white/95 border border-roseBlush flex items-center justify-center text-xs font-bold text-transparent shadow">✓</span>
+          </div>
+          <div class="p-3.5">
+            <h3 class="font-serif font-bold text-base text-roseDark">Grand Hotel National Luzern <span class="text-sunOrange text-xs">5★</span></h3>
+            <p class="text-xs text-roseDark/75 mt-1">Rive du lac (Haldenstrasse) • Piscine intérieure chauffée, sauna & Harbour of Serenity Spa.</p>
+          </div>
+        </div>
+
+        <!-- Hôtel 2 -->
+        <div class="hotel-item selectable-card rounded-2xl overflow-hidden cursor-pointer flex flex-col" data-hotel-id="2" data-hotel-name="Hotel Schweizerhof Luzern 5★" onclick="selectHotelById(2)">
+          <div class="relative w-full h-36 bg-gradient-to-r from-roseSoft to-orange-100 overflow-hidden">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Hotel_Schweizerhof,_Luzern_IMG_4963.jpg?width=800" alt="Hotel Schweizerhof Luzern" class="w-full h-full object-cover"
+                 onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');" />
+            <div class="hidden w-full h-full flex items-center justify-center text-roseDeep font-serif font-bold text-sm">🏨 Hotel Schweizerhof Luzern</div>
+            <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-roseDeep text-white text-[11px] font-extrabold shadow">#2 • Vieille Ville & Lac</span>
+            <span class="hotel-check absolute top-2.5 right-2.5 w-7 h-7 rounded-full bg-white/95 border border-roseBlush flex items-center justify-center text-xs font-bold text-transparent shadow">✓</span>
+          </div>
+          <div class="p-3.5">
+            <h3 class="font-serif font-bold text-base text-roseDark">Hotel Schweizerhof Luzern <span class="text-sunOrange text-xs">5★</span></h3>
+            <p class="text-xs text-roseDark/75 mt-1">Face au lac & Vieille Ville • Espace wellness panoramique au 5e étage avec saunas & massages.</p>
+          </div>
+        </div>
+
+        <!-- Hôtel 3 -->
+        <div class="hotel-item selectable-card rounded-2xl overflow-hidden cursor-pointer flex flex-col" data-hotel-id="3" data-hotel-name="Mandarin Oriental Palace, Luzern 5★" onclick="selectHotelById(3)">
+          <div class="relative w-full h-36 bg-gradient-to-r from-roseSoft to-orange-100 overflow-hidden">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Hotel_Palace_P8290229_03.JPG?width=800" alt="Mandarin Oriental Palace Luzern" class="w-full h-full object-cover"
+                 onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');" />
+            <div class="hidden w-full h-full flex items-center justify-center text-roseDeep font-serif font-bold text-sm">🏨 Mandarin Oriental Palace</div>
+            <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-roseDeep text-white text-[11px] font-extrabold shadow">#3 • Nationalquai</span>
+            <span class="hotel-check absolute top-2.5 right-2.5 w-7 h-7 rounded-full bg-white/95 border border-roseBlush flex items-center justify-center text-xs font-bold text-transparent shadow">✓</span>
+          </div>
+          <div class="p-3.5">
+            <h3 class="font-serif font-bold text-base text-roseDark">Mandarin Oriental Palace, Luzern <span class="text-sunOrange text-xs">5★</span></h3>
+            <p class="text-xs text-roseDark/75 mt-1">Promenade du lac • SPA Bellefontaine, saunas, hammam & terrasse panoramique.</p>
+          </div>
+        </div>
+
+        <!-- Hôtel 4 -->
+        <div class="hotel-item selectable-card rounded-2xl overflow-hidden cursor-pointer flex flex-col" data-hotel-id="4" data-hotel-name="Art Deco Hotel Montana 4★ Sup" onclick="selectHotelById(4)">
+          <div class="relative w-full h-36 bg-gradient-to-r from-roseSoft to-orange-100 overflow-hidden">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Hotel_Montana,_Luzern_IMG_4953.jpg?width=800" alt="Art Deco Hotel Montana" class="w-full h-full object-cover"
+                 onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');" />
+            <div class="hidden w-full h-full flex items-center justify-center text-roseDeep font-serif font-bold text-sm">🏨 Art Deco Hotel Montana</div>
+            <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-roseDeep text-white text-[11px] font-extrabold shadow">#4 • Hauteurs & Funiculaire</span>
+            <span class="hotel-check absolute top-2.5 right-2.5 w-7 h-7 rounded-full bg-white/95 border border-roseBlush flex items-center justify-center text-xs font-bold text-transparent shadow">✓</span>
+          </div>
+          <div class="p-3.5">
+            <h3 class="font-serif font-bold text-base text-roseDark">Art Deco Hotel Montana <span class="text-sunOrange text-xs">4★ Sup</span></h3>
+            <p class="text-xs text-roseDark/75 mt-1">Sur les hauteurs (funiculaire privé) • Jacuzzis sur le toit-terrasse & vue à 180° sur le lac.</p>
+          </div>
+        </div>
+
+        <!-- Hôtel 5 -->
+        <div class="hotel-item selectable-card rounded-2xl overflow-hidden cursor-pointer flex flex-col" data-hotel-id="5" data-hotel-name="Bürgenstock Hotel & Alpine Spa 5★" onclick="selectHotelById(5)">
+          <div class="relative w-full h-36 bg-gradient-to-r from-roseSoft to-orange-100 overflow-hidden">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Buergenstock-Hotel_Palace-01ASD.jpg?width=800" alt="Bürgenstock Hotel & Alpine Spa" class="w-full h-full object-cover"
+                 onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');" />
+            <div class="hidden w-full h-full flex items-center justify-center text-roseDeep font-serif font-bold text-sm">🏨 Bürgenstock Hotel & Alpine Spa</div>
+            <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-roseDeep text-white text-[11px] font-extrabold shadow">#5 • Alpine Spa</span>
+            <span class="hotel-check absolute top-2.5 right-2.5 w-7 h-7 rounded-full bg-white/95 border border-roseBlush flex items-center justify-center text-xs font-bold text-transparent shadow">✓</span>
+          </div>
+          <div class="p-3.5">
+            <h3 class="font-serif font-bold text-base text-roseDark">Bürgenstock Hotel & Alpine Spa <span class="text-sunOrange text-xs">5★</span></h3>
+            <p class="text-xs text-roseDark/75 mt-1">Surplombant le lac • Alpine Spa de 10 000 m² & célèbre piscine à débordement chauffée.</p>
+          </div>
+        </div>
+
+        <!-- Hôtel 6 : Autre hôtel (au choix) -->
+        <div class="hotel-item selectable-card rounded-2xl p-4 cursor-pointer flex flex-col gap-2.5" data-hotel-id="6" data-hotel-name="Autre hôtel (au choix)" onclick="selectHotelById(6)">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+              <div class="w-8 h-8 rounded-full bg-sunOrange text-white font-extrabold text-sm flex items-center justify-center shrink-0">6</div>
+              <div>
+                <h3 class="font-serif font-bold text-base text-roseDark">Autre hôtel (au choix) ✨</h3>
+                <p class="text-[11px] text-roseDark/70">Tu as repéré un autre hôtel coup de cœur à Lucerne ?</p>
+              </div>
+            </div>
+            <span class="hotel-check w-7 h-7 rounded-full border border-roseBlush flex items-center justify-center text-xs font-bold text-transparent shrink-0">✓</span>
+          </div>
+          <div class="flex gap-2 mt-1" onclick="event.stopPropagation()">
+            <input
+              id="input-custom-hotel"
+              type="text"
+              placeholder="Écris le nom de l'hôtel que tu veux..."
+              onfocus="selectHotelById(6)"
+              oninput="updateCustomHotelName(this.value)"
+              class="flex-1 rounded-xl bg-roseLight/80 border border-roseBlush focus:border-roseDeep focus:outline-none px-3.5 py-2.5 text-roseDark placeholder-roseDark/45"
+            />
+          </div>
+        </div>
+      </div>
+
+      <!-- Prestations souhaitées à l'hôtel -->
+      <div class="luxe-card rounded-3xl p-4 sm:p-5 mb-6">
+        <label class="block text-xs font-extrabold uppercase tracking-wider text-roseDeep mb-3">
+          Prestations souhaitées à l'hôtel ✨
+        </label>
+        <div class="space-y-2 mb-3" id="hotel-perks-list">
+          <button type="button" class="check-pill selectable-card selected w-full rounded-xl px-3.5 py-3 text-left text-xs sm:text-sm font-bold text-roseDeep flex items-center justify-between" data-group="perks" data-val="🧖‍♀️ Accès Spa, Sauna & Piscine">
+            <span>🧖‍♀️ Accès Spa, Sauna & Piscine</span>
+            <span class="pill-check w-5 h-5 rounded-md bg-roseVivid text-white flex items-center justify-center text-xs">✓</span>
+          </button>
+          <button type="button" class="check-pill selectable-card w-full rounded-xl px-3.5 py-3 text-left text-xs sm:text-sm font-semibold text-roseDark flex items-center justify-between" data-group="perks" data-val="💆‍♀️ Massage détente en duo">
+            <span>💆‍♀️ Massage détente en duo</span>
+            <span class="pill-check w-5 h-5 rounded-md border border-roseBlush text-transparent flex items-center justify-center text-xs">✓</span>
+          </button>
+          <button type="button" class="check-pill selectable-card w-full rounded-xl px-3.5 py-3 text-left text-xs sm:text-sm font-semibold text-roseDark flex items-center justify-between" data-group="perks" data-val="🍸 Bar à cocktails de l'hôtel">
+            <span>🍸 Bar à cocktails de l'hôtel</span>
+            <span class="pill-check w-5 h-5 rounded-md border border-roseBlush text-transparent flex items-center justify-center text-xs">✓</span>
+          </button>
+          <button type="button" class="check-pill selectable-card selected w-full rounded-xl px-3.5 py-3 text-left text-xs sm:text-sm font-bold text-roseDeep flex items-center justify-between" data-group="perks" data-val="🥐 Petit-déjeuner inclus (buffet ou en chambre)">
+            <span>🥐 Petit-déjeuner inclus (buffet ou en chambre)</span>
+            <span class="pill-check w-5 h-5 rounded-md bg-roseVivid text-white flex items-center justify-center text-xs">✓</span>
+          </button>
+          <button type="button" class="check-pill selectable-card w-full rounded-xl px-3.5 py-3 text-left text-xs sm:text-sm font-semibold text-roseDark flex items-center justify-between" data-group="perks" data-val="🌅 Chambre avec vue lac / balcon">
+            <span>🌅 Chambre avec vue lac / balcon</span>
+            <span class="pill-check w-5 h-5 rounded-md border border-roseBlush text-transparent flex items-center justify-center text-xs">✓</span>
+          </button>
+        </div>
+
+        <!-- Champ ajout libre prestation hôtel -->
+        <div class="flex gap-2">
+          <input id="input-custom-perk" type="text" placeholder="Ajouter une autre prestation ou envie..."
+            class="flex-1 rounded-xl bg-roseLight/70 border border-roseBlush focus:border-roseDeep focus:outline-none px-3.5 py-2.5 text-roseDark placeholder-roseDark/45" />
+          <button type="button" onclick="addCustomItem('input-custom-perk', 'hotel-perks-list', 'perks', '✨')"
+            class="w-12 h-12 rounded-xl bg-sunOrange text-white font-extrabold text-xl flex items-center justify-center shrink-0 active:scale-95 transition shadow">
+            +
+          </button>
+        </div>
+      </div>
+
+      <button id="btn-to-screen-5" type="button" disabled onclick="goToScreen(5)" class="btn-primary w-full py-4 px-6 rounded-2xl text-base">
+        Choisir les activités & soirées →
+      </button>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- ÉCRAN 5 : ACTIVITÉS, GASTRONOMIE & SOIRÉE (BARS / BRASSERIES)         -->
+    <!-- ===================================================================== -->
+    <section id="screen-5" class="screen flex-col">
+      <div class="text-center mb-4">
+        <span class="text-xs font-extrabold uppercase tracking-widest text-sunOrange">Programme Sur-Mesure</span>
+        <h2 class="font-serif text-2xl sm:text-3xl font-extrabold text-roseDark mt-0.5">
+          Activités, Restos & Soirées
+        </h2>
+        <p class="text-xs text-roseDark/75 mt-1">Coche tout ce qui te fait envie !</p>
+      </div>
+
+      <!-- 1. Activités à Lucerne -->
+      <div class="luxe-card rounded-3xl p-4 sm:p-5 mb-4">
+        <h3 class="text-xs font-extrabold uppercase tracking-wider text-roseDeep mb-3">
+          1. Activités à Lucerne 🏔️⛴️
+        </h3>
+        <div class="space-y-2 mb-3" id="activities-list">
+          <button type="button" class="check-pill selectable-card w-full rounded-xl px-3.5 py-3 text-left text-xs sm:text-sm font-semibold text-roseDark flex items-center justify-between" data-group="activities" data-val="⛴️ Croisière en bateau sur le lac des Quatre-Cantons">
+            <span>⛴️ Croisière en bateau sur le lac des Quatre-Cantons</span>
+            <span class="pill-check w-5 h-5 rounded-md border border-roseBlush text-transparent flex items-center justify-center text-xs">✓</span>
+          </button>
+          <button type="button" class="check-pill selectable-card w-full rounded-xl px-3.5 py-3 text-left text-xs sm:text-sm font-semibold text-roseDark flex items-center justify-between" data-group="activities" data-val="🚠 Excursion au Mont Pilate ou Rigi (télécabine & panorama)">
+            <span>🚠 Excursion au Mont Pilate ou Rigi (télécabine & panorama)</span>
+            <span class="pill-check w-5 h-5 rounded-md border border-roseBlush text-transparent flex items-center justify-center text-xs">✓</span>
+          </button>
+          <button type="button" class="check-pill selectable-card w-full rounded-xl px-3.5 py-3 text-left text-xs sm:text-sm font-semibold text-roseDark flex items-center justify-between" data-group="activities" data-val="🌉 Balade romantique Vieille Ville & Pont de la Chapelle">
+            <span>🌉 Balade romantique Vieille Ville & Pont de la Chapelle</span>
+            <span class="pill-check w-5 h-5 rounded-md border border-roseBlush text-transparent flex items-center justify-center text-xs">✓</span>
+          </button>
+          <button type="button" class="check-pill selectable-card w-full rounded-xl px-3.5 py-3 text-left text-xs sm:text-sm font-semibold text-roseDark flex items-center justify-between" data-group="activities" data-val="🛍️ Journée cocooning Spa & Shopping">
+            <span>🛍️ Journée cocooning Spa & Shopping</span>
+            <span class="pill-check w-5 h-5 rounded-md border border-roseBlush text-transparent flex items-center justify-center text-xs">✓</span>
+          </button>
+          <button type="button" class="check-pill selectable-card w-full rounded-xl px-3.5 py-3 text-left text-xs sm:text-sm font-semibold text-roseDark flex items-center justify-between" data-group="activities" data-val="🚂 Musée Suisse des Transports">
+            <span>🚂 Musée Suisse des Transports</span>
+            <span class="pill-check w-5 h-5 rounded-md border border-roseBlush text-transparent flex items-center justify-center text-xs">✓</span>
+          </button>
+        </div>
+
+        <div class="flex gap-2">
+          <input id="input-custom-activity" type="text" placeholder="Ajouter une autre activité..."
+            class="flex-1 rounded-xl bg-roseLight/70 border border-roseBlush focus:border-roseDeep focus:outline-none px-3.5 py-2.5 text-roseDark placeholder-roseDark/45" />
+          <button type="button" onclick="addCustomItem('input-custom-activity', 'activities-list', 'activities', '🌟')"
+            class="w-12 h-12 rounded-xl bg-sunOrange text-white font-extrabold text-xl flex items-center justify-center shrink-0 active:scale-95 transition shadow">
+            +
+          </button>
+        </div>
+      </div>
+
+      <!-- 2. Envies Gourmandes -->
+      <div class="luxe-card rounded-3xl p-4 sm:p-5 mb-4">
+        <h3 class="text-xs font-extrabold uppercase tracking-wider text-roseDeep mb-3">
+          2. Envies gourmandes 🍽️🍷
+        </h3>
+        <div class="space-y-2 mb-3" id="food-list">
+          <button type="button" class="check-pill selectable-card w-full rounded-xl px-3.5 py-3 text-left text-xs sm:text-sm font-semibold text-roseDark flex items-center justify-between" data-group="food" data-val="🫕 Fondue & spécialités suisses">
+            <span>🫕 Fondue & spécialités suisses</span>
+            <span class="pill-check w-5 h-5 rounded-md border border-roseBlush text-transparent flex items-center justify-center text-xs">✓</span>
+          </button>
+          <button type="button" class="check-pill selectable-card w-full rounded-xl px-3.5 py-3 text-left text-xs sm:text-sm font-semibold text-roseDark flex items-center justify-between" data-group="food" data-val="🕯️ Dîner romantique vue sur le lac">
+            <span>🕯️ Dîner romantique vue sur le lac</span>
+            <span class="pill-check w-5 h-5 rounded-md border border-roseBlush text-transparent flex items-center justify-center text-xs">✓</span>
+          </button>
+          <button type="button" class="check-pill selectable-card w-full rounded-xl px-3.5 py-3 text-left text-xs sm:text-sm font-semibold text-roseDark flex items-center justify-between" data-group="food" data-val="🍝 Cuisine italienne (pâtes, pizza, burrata)">
+            <span>🍝 Cuisine italienne (pâtes, pizza, burrata)</span>
+            <span class="pill-check w-5 h-5 rounded-md border border-roseBlush text-transparent flex items-center justify-center text-xs">✓</span>
+          </button>
+          <button type="button" class="check-pill selectable-card w-full rounded-xl px-3.5 py-3 text-left text-xs sm:text-sm font-semibold text-roseDark flex items-center justify-between" data-group="food" data-val="🥐 Brunch gourmand & pâtisseries">
+            <span>🥐 Brunch gourmand & pâtisseries</span>
+            <span class="pill-check w-5 h-5 rounded-md border border-roseBlush text-transparent flex items-center justify-center text-xs">✓</span>
+          </button>
+          <button type="button" class="check-pill selectable-card w-full rounded-xl px-3.5 py-3 text-left text-xs sm:text-sm font-semibold text-roseDark flex items-center justify-between" data-group="food" data-val="🥨 Street-food & découvertes locales">
+            <span>🥨 Street-food & découvertes locales</span>
+            <span class="pill-check w-5 h-5 rounded-md border border-roseBlush text-transparent flex items-center justify-center text-xs">✓</span>
+          </button>
+        </div>
+
+        <div class="flex gap-2">
+          <input id="input-custom-food" type="text" placeholder="Autre envie culinaire..."
+            class="flex-1 rounded-xl bg-roseLight/70 border border-roseBlush focus:border-roseDeep focus:outline-none px-3.5 py-2.5 text-roseDark placeholder-roseDark/45" />
+          <button type="button" onclick="addCustomItem('input-custom-food', 'food-list', 'food', '🍴')"
+            class="w-12 h-12 rounded-xl bg-sunOrange text-white font-extrabold text-xl flex items-center justify-center shrink-0 active:scale-95 transition shadow">
+            +
+          </button>
+        </div>
+      </div>
+
+      <!-- 3. Pour la Soirée : Bars, Cocktails & Brasseries -->
+      <div class="luxe-card rounded-3xl p-4 sm:p-5 mb-6">
+        <h3 class="text-xs font-extrabold uppercase tracking-wider text-roseDeep mb-3">
+          3. Pour la soirée : Bars, Cocktails & Brasseries 🍸🍻
+        </h3>
+        <div class="space-y-2 mb-3" id="bars-list">
+          <button type="button" class="check-pill selectable-card w-full rounded-xl px-3.5 py-3 text-left text-xs sm:text-sm font-semibold text-roseDark flex items-center justify-between gap-2" data-group="bars" data-val="🌇 Suite Rooftop Lounge & Bar (Cocktails sur les toits, vue lac & montagnes)">
+            <span>🌇 <strong>Suite Rooftop Lounge & Bar</strong> — Cocktails sur les toits, vue lac & montagnes</span>
+            <span class="pill-check w-5 h-5 rounded-md border border-roseBlush text-transparent flex items-center justify-center text-xs shrink-0">✓</span>
+          </button>
+          <button type="button" class="check-pill selectable-card w-full rounded-xl px-3.5 py-3 text-left text-xs sm:text-sm font-semibold text-roseDark flex items-center justify-between gap-2" data-group="bars" data-val="🎹 Louis Bar – Hotel Montana (Cocktails signature & piano live)">
+            <span>🎹 <strong>Louis Bar – Hotel Montana</strong> — Cocktails signature & piano live</span>
+            <span class="pill-check w-5 h-5 rounded-md border border-roseBlush text-transparent flex items-center justify-center text-xs shrink-0">✓</span>
+          </button>
+          <button type="button" class="check-pill selectable-card w-full rounded-xl px-3.5 py-3 text-left text-xs sm:text-sm font-semibold text-roseDark flex items-center justify-between gap-2" data-group="bars" data-val="🥂 National Bar (Cadre élégant & cocktails au bord de l'eau)">
+            <span>🥂 <strong>National Bar</strong> — Cadre élégant & cocktails au bord de l'eau</span>
+            <span class="pill-check w-5 h-5 rounded-md border border-roseBlush text-transparent flex items-center justify-center text-xs shrink-0">✓</span>
+          </button>
+          <button type="button" class="check-pill selectable-card w-full rounded-xl px-3.5 py-3 text-left text-xs sm:text-sm font-semibold text-roseDark flex items-center justify-between gap-2" data-group="bars" data-val="🍺 Rathaus Brauerei Luzern (Brasserie artisanale au bord de la Reuss)">
+            <span>🍺 <strong>Rathaus Brauerei Luzern</strong> — Brasserie artisanale au bord de la Reuss</span>
+            <span class="pill-check w-5 h-5 rounded-md border border-roseBlush text-transparent flex items-center justify-center text-xs shrink-0">✓</span>
+          </button>
+          <button type="button" class="check-pill selectable-card w-full rounded-xl px-3.5 py-3 text-left text-xs sm:text-sm font-semibold text-roseDark flex items-center justify-between gap-2" data-group="bars" data-val="🍹 Das Weisse Schaf (Bar à cocktails créatifs en centre-ville)">
+            <span>🍹 <strong>Das Weisse Schaf</strong> — Bar à cocktails créatifs en centre-ville</span>
+            <span class="pill-check w-5 h-5 rounded-md border border-roseBlush text-transparent flex items-center justify-center text-xs shrink-0">✓</span>
+          </button>
+        </div>
+
+        <div class="flex gap-2">
+          <input id="input-custom-bar" type="text" placeholder="Ajouter un autre bar ou ambiance..."
+            class="flex-1 rounded-xl bg-roseLight/70 border border-roseBlush focus:border-roseDeep focus:outline-none px-3.5 py-2.5 text-roseDark placeholder-roseDark/45" />
+          <button type="button" onclick="addCustomItem('input-custom-bar', 'bars-list', 'bars', '🥂')"
+            class="w-12 h-12 rounded-xl bg-sunOrange text-white font-extrabold text-xl flex items-center justify-center shrink-0 active:scale-95 transition shadow">
+            +
+          </button>
+        </div>
+      </div>
+
+      <button type="button" onclick="renderVipPass(); goToScreen(6)" class="btn-primary w-full py-4 px-6 rounded-2xl text-base">
+        Générer mon Pass VIP d'Anniversaire ✨
+      </button>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- ÉCRAN 6 : PASS VIP SOUVENIR & PARTAGE WHATSAPP                        -->
+    <!-- ===================================================================== -->
+    <section id="screen-6" class="screen flex-col">
+      <div class="text-center mb-4">
+        <span class="text-xs font-extrabold uppercase tracking-widest text-sunOrange">Tout est prêt !</span>
+        <h2 class="font-serif text-2xl sm:text-3xl font-extrabold title-gradient mt-0.5">
+          Ton Pass VIP — Lucerne ❤️
+        </h2>
+      </div>
+
+      <!-- Carte Récapitulative Pass VIP -->
+      <div class="vip-pass rounded-3xl p-5 mb-4 overflow-hidden">
+        <div class="pass-notch-left"></div>
+        <div class="pass-notch-right"></div>
+
+        <!-- En-tête Pass -->
+        <div class="flex items-center justify-between border-b border-roseBlush pb-3.5 mb-3.5">
+          <div>
+            <div class="text-[10px] font-extrabold uppercase tracking-[0.2em] text-sunOrange">PASS ANNIVERSAIRE • MATHILDE</div>
+            <div class="font-serif text-2xl font-extrabold text-roseDeep mt-0.5">LUCERNE 🇨🇭</div>
+          </div>
+          <div class="text-right">
+            <span id="pass-duration-month" class="inline-block px-3 py-1 rounded-full bg-gradient-to-r from-roseDeep to-sunOrange text-white text-xs font-bold shadow-sm">
+              4 jours • Mai 🌸
+            </span>
+          </div>
+        </div>
+
+        <!-- Photo Souvenir #3 (img/photo3.jpg) -->
+        <div class="mb-4 rounded-2xl overflow-hidden bg-gradient-to-r from-roseSoft to-orange-100 border border-roseBlush h-36 relative flex items-center justify-center">
+          <img id="img-photo-3" src="img/photo3.jpg" alt="Souvenir Mathilde et Matéo" class="w-full h-full object-cover"
+               onerror="this.classList.add('hidden'); document.getElementById('fallback-photo-3').classList.remove('hidden');" />
+          <div id="fallback-photo-3" class="hidden flex-col items-center justify-center text-center p-3">
+            <span class="text-2xl mb-1">❤️✨</span>
+            <span class="text-xs font-bold text-roseDeep">Notre photo #3 (img/photo3.jpg)</span>
+          </div>
+        </div>
+
+        <!-- Détails des choix -->
+        <div class="space-y-2.5 text-xs sm:text-sm">
+          <div class="grid grid-cols-2 gap-2 bg-white/80 p-3 rounded-2xl border border-roseBlush/70">
+            <div>
+              <div class="text-[10px] font-bold uppercase text-roseDark/60">Départ</div>
+              <div id="pass-departure" class="font-bold text-roseDeep mt-0.5">—</div>
+            </div>
+            <div>
+              <div class="text-[10px] font-bold uppercase text-roseDark/60">Chauffeur Matéo</div>
+              <div id="pass-vip" class="font-bold text-sunDeep mt-0.5">—</div>
+            </div>
+          </div>
+
+          <div class="bg-white/80 p-3 rounded-2xl border border-roseBlush/70">
+            <div class="text-[10px] font-bold uppercase text-roseDark/60">Transport choisi</div>
+            <div id="pass-transport" class="font-bold text-roseDark mt-0.5">—</div>
+          </div>
+
+          <div class="bg-white/80 p-3 rounded-2xl border border-roseBlush/70">
+            <div class="text-[10px] font-bold uppercase text-roseDark/60">Hôtel Spa à Lucerne</div>
+            <div id="pass-hotel" class="font-bold text-roseDeep mt-0.5">—</div>
+          </div>
+
+          <div>
+            <div class="text-[10px] font-bold uppercase text-roseDark/60 mb-1">Prestations Hôtel</div>
+            <div id="pass-perks" class="flex flex-wrap gap-1.5"></div>
+          </div>
+
+          <div>
+            <div class="text-[10px] font-bold uppercase text-roseDark/60 mb-1">Activités</div>
+            <div id="pass-activities" class="flex flex-wrap gap-1.5"></div>
+          </div>
+
+          <div>
+            <div class="text-[10px] font-bold uppercase text-roseDark/60 mb-1">Gastronomie</div>
+            <div id="pass-food" class="flex flex-wrap gap-1.5"></div>
+          </div>
+
+          <div>
+            <div class="text-[10px] font-bold uppercase text-roseDark/60 mb-1">Soirée (Bars & Brasseries)</div>
+            <div id="pass-bars" class="flex flex-wrap gap-1.5"></div>
+          </div>
+        </div>
+
+        <!-- Ligne pointillée -->
+        <div class="my-4 border-t-2 border-dashed border-roseBlush"></div>
+
+        <div class="flex items-center justify-between">
+          <div>
+            <div class="text-[10px] font-extrabold uppercase tracking-widest text-roseDark/60">PASSAGÈRE VIP</div>
+            <div class="font-serif italic font-bold text-base text-roseDeep">Bon anniversaire Mathilde ❤️</div>
+          </div>
+          <div class="px-3 py-1 rounded-xl bg-roseSoft text-roseDeep font-extrabold text-xs">
+            VALAIS ➔ LUZERN
+          </div>
+        </div>
+      </div>
+
+      <!-- Bouton Partage Direct WhatsApp (sans numéro pré-rempli) -->
+      <a id="btn-whatsapp-share" href="#" target="_blank" rel="noopener noreferrer"
+        class="w-full min-h-[54px] py-3.5 px-6 rounded-2xl text-base font-extrabold text-white bg-gradient-to-r from-emerald-600 to-teal-500 shadow-[0_12px_25px_-6px_rgba(16,185,129,0.45)] active:scale-[0.98] transition flex items-center justify-center gap-2.5 mb-3">
+        <span>Partager sur WhatsApp 💬</span>
+      </a>
+
+      <!-- Bouton Secondaire Copier -->
+      <button type="button" onclick="copyRecap()" class="btn-secondary w-full py-3.5 px-5 rounded-2xl text-sm flex items-center justify-center gap-2 mb-4">
+        <span>Copier le récapitulatif 📋</span>
+      </button>
+
+      <div class="text-center">
+        <button type="button" onclick="resetGiftAndReplay()" class="text-xs font-semibold text-roseDeep/80 underline underline-offset-4 py-2">
+          Rejouer l'ouverture du cadeau 🎁
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Notification Toast -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-full bg-roseDeep text-white font-bold text-sm shadow-xl opacity-0 pointer-events-none transition-all duration-300 translate-y-3">
+    Récapitulatif copié ! ❤️
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. ÉTAT GLOBAL DE L'APPLICATION
+    // =========================================================================
+    const appState = {
+      step: 1,
+      giftTaps: 0,
+      giftMaxTaps: 8,
+      giftOpened: false,
+      soundOn: true,
+      days: '4 jours',
+      month: 'Mai 🌸',
+      departure: 'Saint-Pierre-de-Clages',
+      vipPickup: 'Oui, service chauffeur VIP à la porte ❤️',
+      transport: 'Skoda Fabia Mk4 (Grise & noire 2025)',
+      transportMode: 'skoda',
+      hotelId: null,
+      hotelName: '',
+      perks: [
+        '🧖‍♀️ Accès Spa, Sauna & Piscine',
+        '🥐 Petit-déjeuner inclus (buffet ou en chambre)'
+      ],
+      activities: [],
+      food: [],
+      bars: []
+    };
+
+    // =========================================================================
+    // 2. SYNTHÉTISEUR AUDIO DOUX (WEB AUDIO API)
+    // =========================================================================
+    let audioCtx = null;
+
+    function ensureAudio() {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) audioCtx = new AC();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    function playChime(freq, duration = 0.22, vol = 0.08, delay = 0) {
+      if (!appState.soundOn) return;
+      try {
+        ensureAudio();
+        if (!audioCtx) return;
+        const now = audioCtx.currentTime + delay;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, now);
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.exponentialRampToValueAtTime(vol, now + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + duration + 0.03);
+      } catch (e) {}
+    }
+
+    function playGiftTapSound(tapNum) {
+      const f = 540 + tapNum * 65;
+      playChime(f, 0.2, 0.09, 0);
+      playChime(f * 1.25, 0.16, 0.05, 0.03);
+    }
+
+    function playSelectPop() {
+      playChime(680, 0.13, 0.06, 0);
+      playChime(920, 0.18, 0.06, 0.05);
+    }
+
+    function playCelebrationFanfare() {
+      const notes = [523.25, 659.25, 783.99, 1046.5, 1318.5];
+      notes.forEach((n, i) => playChime(n, 0.75, 0.08, i * 0.06));
+    }
+
+    document.getElementById('btn-sound').addEventListener('click', () => {
+      appState.soundOn = !appState.soundOn;
+      document.getElementById('sound-on-svg').classList.toggle('hidden', !appState.soundOn);
+      document.getElementById('sound-off-svg').classList.toggle('hidden', appState.soundOn);
+      if (appState.soundOn) playSelectPop();
+    });
+
+    // =========================================================================
+    // 3. PARTICULES FLOTTANTES ROSE & ORANGE EN ARRIÈRE-PLAN
+    // =========================================================================
+    (function initBgParticles() {
+      const canvas = document.getElementById('bg-particles');
+      const ctx = canvas.getContext('2d');
+      let w, h, items;
+
+      function resize() {
+        w = canvas.width = window.innerWidth;
+        h = canvas.height = window.innerHeight;
+      }
+
+      function spawn() {
+        const colors = ['rgba(225, 29, 72, 0.22)', 'rgba(249, 115, 22, 0.22)', 'rgba(251, 207, 232, 0.55)'];
+        items = Array.from({ length: 28 }, () => ({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          r: Math.random() * 3.5 + 1.5,
+          vx: (Math.random() - 0.5) * 0.3,
+          vy: -Math.random() * 0.4 - 0.12,
+          color: colors[Math.floor(Math.random() * colors.length)]
+        }));
+      }
+
+      function loop() {
+        ctx.clearRect(0, 0, w, h);
+        for (const p of items) {
+          p.x += p.vx;
+          p.y += p.vy;
+          if (p.y < -10) p.y = h + 10;
+          if (p.x < -10) p.x = w + 10;
+          if (p.x > w + 10) p.x = -10;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = p.color;
+          ctx.fill();
+        }
+        requestAnimationFrame(loop);
+      }
+
+      window.addEventListener('resize', () => { resize(); spawn(); });
+      resize();
+      spawn();
+      loop();
+    })();
+
+    // =========================================================================
+    // 4. NAVIGATION ENTRE LES 6 ÉCRANS
+    // =========================================================================
+    function goToScreen(nextStep) {
+      const current = document.getElementById(`screen-${appState.step}`);
+      const next = document.getElementById(`screen-${nextStep}`);
+      if (!next) return;
+
+      playSelectPop();
+      current.classList.remove('visible');
+
+      setTimeout(() => {
+        current.classList.remove('active');
+        next.classList.add('active');
+        void next.offsetWidth;
+        next.classList.add('visible');
+
+        appState.step = nextStep;
+        updateHeaderUI(nextStep);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }, 240);
+    }
+
+    function prevScreen() {
+      if (appState.step > 1) {
+        goToScreen(appState.step - 1);
+      }
+    }
+
+    function updateHeaderUI(step) {
+      document.getElementById('step-counter-text').textContent = `Étape ${step} sur 6`;
+      document.getElementById('top-progress-bar').style.width = `${(step / 6) * 100}%`;
+      const backBtn = document.getElementById('btn-header-back');
+      if (step > 1) {
+        backBtn.classList.remove('hidden');
+      } else {
+        backBtn.classList.add('hidden');
+      }
+    }
+
+    // =========================================================================
+    // 6. ÉCRAN 1 : BOÎTE CADEAU EN 8 TAPOTEMENTS + CONFETTIS
+    // =========================================================================
+    const giftBtn = document.getElementById('btn-gift-tap');
+    const giftSvg = document.getElementById('gift-box-svg');
+    const giftRing = document.getElementById('gift-ring');
+    const tapCountSpan = document.getElementById('tap-count');
+    const giftStatusLabel = document.getElementById('gift-status-label');
+    const unlockDestBtn = document.getElementById('btn-unlock-dest');
+    const giftCircumference = 2 * Math.PI * 106; // 666.02
+
+    function createTapSparks(x, y) {
+      const rect = giftBtn.getBoundingClientRect();
+      const cx = x || rect.left + rect.width / 2;
+      const cy = y || rect.top + rect.height / 2;
+
+      for (let i = 0; i < 8; i++) {
+        const s = document.createElement('div');
+        s.className = 'tap-spark';
+        const angle = (Math.PI * 2 * i) / 8 + (Math.random() - 0.5) * 0.4;
+        const dist = 40 + Math.random() * 50;
+        s.style.left = `${cx}px`;
+        s.style.top = `${cy}px`;
+        s.style.setProperty('--tx', `${Math.cos(angle) * dist}px`);
+        s.style.setProperty('--ty', `${Math.sin(angle) * dist}px`);
+        document.body.appendChild(s);
+        setTimeout(() => s.remove(), 650);
+      }
+    }
+
+    giftBtn.addEventListener('click', (e) => {
+      if (appState.giftOpened) return;
+
+      appState.giftTaps++;
+      const t = appState.giftTaps;
+      tapCountSpan.textContent = Math.min(t, appState.giftMaxTaps);
+
+      if (navigator.vibrate) navigator.vibrate(35);
+      createTapSparks(e.clientX, e.clientY);
+      playGiftTapSound(t);
+
+      const pct = Math.min(t / appState.giftMaxTaps, 1);
+      giftRing.style.strokeDashoffset = giftCircumference - pct * giftCircumference;
+
+      giftBtn.classList.remove('gift-idle', 'gift-shaking');
+      void giftBtn.offsetWidth;
+      giftBtn.classList.add('gift-shaking');
+
+      if (t === 8) {
+        appState.giftOpened = true;
+        giftStatusLabel.innerHTML = '🎉 SURPRISE OUVERTE ! 🎉';
+        if (navigator.vibrate) navigator.vibrate([70, 40, 110]);
+        playCelebrationFanfare();
+
+        giftBtn.classList.remove('gift-shaking');
+        giftSvg.classList.add('gift-opened');
+
+        // Confettis rose foncé, rose clair, blanc et orange solaire
+        if (typeof confetti === 'function') {
+          confetti({
+            particleCount: 115,
+            spread: 85,
+            origin: { y: 0.55 },
+            colors: ['#be185d', '#e11d48', '#fbcfe8', '#ffffff', '#f97316', '#fb923c']
+          });
+          setTimeout(() => {
+            confetti({
+              particleCount: 65,
+              angle: 60,
+              spread: 60,
+              origin: { x: 0.1, y: 0.6 },
+              colors: ['#be185d', '#f97316', '#ffffff']
+            });
+            confetti({
+              particleCount: 65,
+              angle: 120,
+              spread: 60,
+              origin: { x: 0.9, y: 0.6 },
+              colors: ['#be185d', '#f97316', '#ffffff']
+            });
+          }, 220);
+        }
+
+        // Débloque le bouton destination
+        unlockDestBtn.classList.remove('hidden');
+        unlockDestBtn.classList.add('flex');
+      }
+    });
+
+    function resetGiftAndReplay() {
+      appState.giftTaps = 0;
+      appState.giftOpened = false;
+      tapCountSpan.textContent = '0';
+      giftRing.style.strokeDashoffset = giftCircumference;
+      giftStatusLabel.innerHTML = 'Tapote le cadeau (<span id="tap-count">0</span> / 8) 🎁';
+      giftSvg.classList.remove('gift-opened');
+      giftBtn.classList.remove('gift-shaking');
+      giftBtn.classList.add('gift-idle');
+      unlockDestBtn.classList.add('hidden');
+      unlockDestBtn.classList.remove('flex');
+      goToScreen(1);
+    }
+
+    // =========================================================================
+    // 7. ÉCRAN 2 : DURÉE, MOIS, DÉPART & CHAUFFEUR VIP MATÉO
+    // =========================================================================
+    function setupSingleSelect(selector, activeTextClass, inactiveTextClass, callback) {
+      const buttons = document.querySelectorAll(selector);
+      buttons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          playSelectPop();
+          buttons.forEach(b => {
+            b.classList.remove('selected', activeTextClass);
+            if (inactiveTextClass) b.classList.add(inactiveTextClass);
+          });
+          btn.classList.add('selected', activeTextClass);
+          if (inactiveTextClass) btn.classList.remove(inactiveTextClass);
+          callback(btn);
+        });
+      });
+    }
+
+    setupSingleSelect('.day-btn', 'text-roseDeep', 'text-roseDark', (btn) => {
+      appState.days = btn.dataset.days;
+    });
+
+    setupSingleSelect('.month-btn', 'text-roseDeep', 'text-roseDark', (btn) => {
+      appState.month = btn.dataset.month;
+    });
+
+    setupSingleSelect('.dep-btn', 'text-roseDeep', 'text-roseDark', (btn) => {
+      appState.departure = btn.dataset.departure;
+      updateRouteBanner();
+    });
+
+    // Chauffeur VIP Matéo
+    const vipBtns = document.querySelectorAll('.vip-btn');
+    vipBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        playSelectPop();
+        vipBtns.forEach(b => {
+          b.classList.remove('selected');
+          b.querySelector('span:first-child').className = 'font-semibold text-sm text-roseDark';
+          const badge = b.querySelector('span:last-child');
+          badge.className = 'w-6 h-6 rounded-full border border-roseBlush text-transparent flex items-center justify-center text-xs shrink-0';
+        });
+        btn.classList.add('selected');
+        btn.querySelector('span:first-child').className = 'font-bold text-sm text-roseDeep';
+        const activeBadge = btn.querySelector('span:last-child');
+        activeBadge.className = 'w-6 h-6 rounded-full bg-roseVivid text-white flex items-center justify-center text-xs font-bold shrink-0';
+        appState.vipPickup = btn.dataset.vip;
+      });
+    });
+
+    function updateRouteBanner() {
+      document.getElementById('route-banner-text').textContent = `${appState.departure} ➔ Lucerne`;
+    }
+
+    // =========================================================================
+    // 8. ÉCRAN 3 : TRANSPORT & SCÈNE ANIMÉE DYNAMIQUE
+    // =========================================================================
+    const transBtns = document.querySelectorAll('.trans-btn');
+
+    function switchTransportAnimation(mode) {
+      const vehicles = ['skoda', 'polo', 'train', 'walk'];
+      vehicles.forEach(v => {
+        const el = document.getElementById(`anim-${v}`);
+        if (el) el.classList.toggle('hidden', v !== mode);
+      });
+
+      const isTrain = mode === 'train';
+      document.getElementById('ground-road').classList.toggle('hidden', isTrain);
+      document.getElementById('ground-rails').classList.toggle('hidden', !isTrain);
+    }
+
+    transBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        playSelectPop();
+        transBtns.forEach(b => b.classList.remove('selected'));
+        btn.classList.add('selected');
+
+        appState.transport = btn.dataset.transport;
+        appState.transportMode = btn.dataset.mode;
+
+        const shortLabels = {
+          skoda: 'Skoda Fabia Mk4',
+          polo: 'VW Polo R-Line',
+          train: 'Train des CFF',
+          walk: 'À pied 🥾'
+        };
+        document.getElementById('vehicle-badge-text').textContent = shortLabels[appState.transportMode];
+        switchTransportAnimation(appState.transportMode);
+      });
+    });
+
+    // =========================================================================
+    // 9. ÉCRAN 4 : HÔTELS SPA & MINI-CARTE SYNCHRONISÉE
+    // =========================================================================
+    function updateCustomHotelName(val) {
+      const trimmed = val.trim();
+      if (appState.hotelId === 6) {
+        appState.hotelName = trimmed ? `${trimmed} (Choix personnalisé ✨)` : 'Autre hôtel à définir ensemble ✨';
+        document.getElementById('map-selected-badge').textContent = trimmed ? `${trimmed} ✓` : 'Votre choix à Lucerne ✓';
+      }
+    }
+
+    function selectHotelById(id) {
+      playSelectPop();
+      appState.hotelId = id;
+
+      // Mise à jour cartes hôtels
+      document.querySelectorAll('.hotel-item').forEach(item => {
+        const itemId = Number(item.dataset.hotelId);
+        const check = item.querySelector('.hotel-check');
+        if (itemId === id) {
+          item.classList.add('selected');
+          check.className = 'hotel-check absolute top-2.5 right-2.5 w-7 h-7 rounded-full bg-roseVivid text-white flex items-center justify-center text-xs font-bold shadow';
+          if (id === 6) {
+            check.className = 'hotel-check w-7 h-7 rounded-full bg-roseVivid text-white flex items-center justify-center text-xs font-bold shrink-0';
+            const customVal = document.getElementById('input-custom-hotel').value.trim();
+            appState.hotelName = customVal ? `${customVal} (Choix personnalisé ✨)` : 'Autre hôtel à définir ensemble ✨';
+          } else {
+            appState.hotelName = item.dataset.hotelName;
+          }
+        } else {
+          item.classList.remove('selected');
+          if (itemId === 6) {
+            check.className = 'hotel-check w-7 h-7 rounded-full border border-roseBlush flex items-center justify-center text-xs font-bold text-transparent shrink-0';
+          } else {
+            check.className = 'hotel-check absolute top-2.5 right-2.5 w-7 h-7 rounded-full bg-white/95 border border-roseBlush flex items-center justify-center text-xs font-bold text-transparent shadow';
+          }
+        }
+      });
+
+      // Mise à jour marqueurs sur la mini-carte
+      document.querySelectorAll('.map-marker').forEach(marker => {
+        const mId = Number(marker.dataset.hotelId);
+        const circle = marker.querySelector('.marker-circle');
+        const pulse = marker.querySelector('.marker-pulse');
+        if (mId === id) {
+          circle.setAttribute('fill', '#f97316');
+          circle.setAttribute('r', '13');
+          pulse.classList.remove('hidden');
+        } else {
+          circle.setAttribute('fill', '#be185d');
+          circle.setAttribute('r', '11');
+          pulse.classList.add('hidden');
+        }
+      });
+
+      if (id === 6) {
+        const customVal = document.getElementById('input-custom-hotel').value.trim();
+        document.getElementById('map-selected-badge').textContent = customVal ? `${customVal} ✓` : 'Votre choix à Lucerne ✓';
+      } else {
+        document.getElementById('map-selected-badge').textContent = `Hôtel #${id} sélectionné ✓`;
+      }
+      document.getElementById('btn-to-screen-5').disabled = false;
+    }
+
+    // =========================================================================
+    // 10. CASES À COCHER MULTIPLES + AJOUT D'OPTIONS PERSONNALISÉES
+    // =========================================================================
+    function toggleCheckPill(btn) {
+      const group = btn.dataset.group;
+      const val = btn.dataset.val;
+      if (!group || !val || !Array.isArray(appState[group])) return;
+
+      playSelectPop();
+      const isSelected = btn.classList.toggle('selected');
+      const labelSpan = btn.querySelector('span:first-child');
+      const checkBadge = btn.querySelector('.pill-check');
+
+      if (isSelected) {
+        btn.classList.remove('font-semibold', 'text-roseDark');
+        btn.classList.add('font-bold', 'text-roseDeep');
+        if (checkBadge) {
+          checkBadge.className = 'pill-check w-5 h-5 rounded-md bg-roseVivid text-white flex items-center justify-center text-xs shrink-0';
+        }
+        if (!appState[group].includes(val)) {
+          appState[group].push(val);
+        }
+      } else {
+        btn.classList.remove('font-bold', 'text-roseDeep');
+        btn.classList.add('font-semibold', 'text-roseDark');
+        if (checkBadge) {
+          checkBadge.className = 'pill-check w-5 h-5 rounded-md border border-roseBlush text-transparent flex items-center justify-center text-xs shrink-0';
+        }
+        appState[group] = appState[group].filter(item => item !== val);
+      }
+    }
+
+    // Délégation d'événements pour toutes les listes à choix multiples
+    ['hotel-perks-list', 'activities-list', 'food-list', 'bars-list'].forEach(listId => {
+      const container = document.getElementById(listId);
+      if (!container) return;
+      container.addEventListener('click', (e) => {
+        const pill = e.target.closest('.check-pill');
+        if (pill) toggleCheckPill(pill);
+      });
+    });
+
+    function addCustomItem(inputId, listId, group, emoji) {
+      const input = document.getElementById(inputId);
+      const list = document.getElementById(listId);
+      if (!input || !list || !Array.isArray(appState[group])) return;
+
+      const rawText = input.value.trim();
+      if (!rawText) {
+        input.focus();
+        return;
+      }
+
+      const fullVal = `${emoji} ${rawText}`;
+      playSelectPop();
+
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'check-pill selectable-card selected w-full rounded-xl px-3.5 py-3 text-left text-xs sm:text-sm font-bold text-roseDeep flex items-center justify-between gap-2';
+      btn.dataset.group = group;
+      btn.dataset.val = fullVal;
+
+      const textSpan = document.createElement('span');
+      textSpan.textContent = fullVal;
+
+      const checkSpan = document.createElement('span');
+      checkSpan.className = 'pill-check w-5 h-5 rounded-md bg-roseVivid text-white flex items-center justify-center text-xs shrink-0';
+      checkSpan.textContent = '✓';
+
+      btn.appendChild(textSpan);
+      btn.appendChild(checkSpan);
+      list.appendChild(btn);
+
+      if (!appState[group].includes(fullVal)) {
+        appState[group].push(fullVal);
+      }
+
+      input.value = '';
+      showToast('Ajouté à ton programme ✨');
+    }
+
+    // Permettre l'ajout via la touche Entrée sur mobile/clavier
+    [
+      { inputId: 'input-custom-perk', listId: 'hotel-perks-list', group: 'perks', emoji: '✨' },
+      { inputId: 'input-custom-activity', listId: 'activities-list', group: 'activities', emoji: '🌟' },
+      { inputId: 'input-custom-food', listId: 'food-list', group: 'food', emoji: '🍴' },
+      { inputId: 'input-custom-bar', listId: 'bars-list', group: 'bars', emoji: '🥂' }
+    ].forEach(cfg => {
+      const el = document.getElementById(cfg.inputId);
+      if (el) {
+        el.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            addCustomItem(cfg.inputId, cfg.listId, cfg.group, cfg.emoji);
+          }
+        });
+      }
+    });
+
+    // =========================================================================
+    // 11. GÉNÉRATION DU PASS VIP, RÉCAPITULATIF & PARTAGE WHATSAPP
+    // =========================================================================
+    function renderBadgeList(containerId, items, emptyLabel) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+      container.innerHTML = '';
+
+      if (!items || items.length === 0) {
+        const emptyBadge = document.createElement('span');
+        emptyBadge.className = 'inline-block px-2.5 py-1 rounded-full bg-roseLight border border-roseBlush text-roseDark/65 text-[11px] font-medium';
+        emptyBadge.textContent = emptyLabel;
+        container.appendChild(emptyBadge);
+        return;
+      }
+
+      items.forEach(text => {
+        const badge = document.createElement('span');
+        badge.className = 'inline-block px-2.5 py-1 rounded-full bg-gradient-to-r from-roseLight to-orange-50 border border-roseBlush text-roseDeep text-[11px] font-semibold';
+        badge.textContent = text;
+        container.appendChild(badge);
+      });
+    }
+
+    function buildRecapText() {
+      const formatSection = (items, fallback) =>
+        items && items.length > 0
+          ? items.map(i => `  • ${i}`).join('\n')
+          : `  • ${fallback}`;
+
+      return [
+        `🎂✨ MON PROGRAMME D'ANNIVERSAIRE — LUCERNE 🇨🇭❤️`,
+        ``,
+        `🗓️ Durée : ${appState.days}`,
+        `🌸 Mois souhaité : ${appState.month}`,
+        `📍 Départ : ${appState.departure}`,
+        `🚘 Chauffeur Matéo : ${appState.vipPickup}`,
+        `🛣️ Transport : ${appState.transport}`,
+        `🏨 Hôtel Spa : ${appState.hotelName || 'À définir ensemble'}`,
+        ``,
+        `🧖‍♀️ Prestations Hôtel :`,
+        formatSection(appState.perks, 'À voir sur place'),
+        ``,
+        `🏔️ Activités à Lucerne :`,
+        formatSection(appState.activities, 'Balade & découverte libre'),
+        ``,
+        `🍽️ Envies gourmandes :`,
+        formatSection(appState.food, 'Selon nos envies du moment'),
+        ``,
+        `🍸 Soirée (Bars & Brasseries) :`,
+        formatSection(appState.bars, 'Ambiance surprise'),
+        ``,
+        `Prête pour notre escapade à deux ! ❤️`
+      ].join('\n');
+    }
+
+    function renderVipPass() {
+      document.getElementById('pass-duration-month').textContent = `${appState.days} • ${appState.month}`;
+      document.getElementById('pass-departure').textContent = appState.departure;
+      document.getElementById('pass-vip').textContent = appState.vipPickup;
+      document.getElementById('pass-transport').textContent = appState.transport;
+      document.getElementById('pass-hotel').textContent = appState.hotelName || 'À définir ensemble';
+
+      renderBadgeList('pass-perks', appState.perks, 'Aucune prestation spécifique');
+      renderBadgeList('pass-activities', appState.activities, 'Découverte libre sur place');
+      renderBadgeList('pass-food', appState.food, 'Selon nos envies');
+      renderBadgeList('pass-bars', appState.bars, 'Soirée libre');
+
+      // Lien WhatsApp sans numéro pour choisir librement le contact
+      const shareText = encodeURIComponent(buildRecapText());
+      const waBtn = document.getElementById('btn-whatsapp-share');
+      if (waBtn) {
+        waBtn.href = `https://wa.me/?text=${shareText}`;
+      }
+
+      if (typeof confetti === 'function') {
+        confetti({
+          particleCount: 80,
+          spread: 70,
+          origin: { y: 0.6 },
+          colors: ['#be185d', '#e11d48', '#fbcfe8', '#ffffff', '#f97316']
+        });
+      }
+    }
+
+    // =========================================================================
+    // 12. COPIE DANS LE PRESSE-PAPIERS & NOTIFICATION TOAST
+    // =========================================================================
+    let toastTimer = null;
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      if (!toast) return;
+      toast.textContent = message;
+      toast.classList.remove('opacity-0', 'translate-y-3');
+      toast.classList.add('opacity-100', 'translate-y-0');
+
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', 'translate-y-3');
+      }, 2400);
+    }
+
+    function copyRecap() {
+      const text = buildRecapText();
+      const tempArea = document.createElement('textarea');
+      tempArea.value = text;
+      tempArea.setAttribute('readonly', '');
+      tempArea.style.position = 'fixed';
+      tempArea.style.opacity = '0';
+      document.body.appendChild(tempArea);
+      tempArea.select();
+      tempArea.setSelectionRange(0, tempArea.value.length);
+
+      try {
+        document.execCommand('copy');
+        playSelectPop();
+        showToast('Récapitulatif copié ! 📋❤️');
+      } catch (err) {
+        showToast('Impossible de copier automatiquement');
+      } finally {
+        document.body.removeChild(tempArea);
+      }
+    }
+  </script>
+</body>
+</html>
